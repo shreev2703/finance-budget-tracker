@@ -1,0 +1,44 @@
+name: Deploy to Vercel
+
+# Continuous deployment (TE8 Part II): runs only after "CI Testing" passes on a push to main,
+# and deploys that exact commit. Vercel's own Git deploys are off (vercel.json), so a commit
+# that fails CI never goes live.
+on:
+  workflow_run:
+    workflows: [CI Testing]
+    types: [completed]
+    branches: [main]
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install the Vercel CLI
+        run: npm install --global vercel@latest
+      - name: Pull the production settings and environment variables
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Build (npm ci, then npm run build, as set in vercel.json)
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Deploy the build
+        id: deploy
+        run: echo "url=$(vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }})" >> "$GITHUB_OUTPUT"
+      - name: Check the live API
+        run: curl --fail --silent --show-error "${{ steps.deploy.outputs.url }}/api/health"

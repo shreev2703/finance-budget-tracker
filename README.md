@@ -48,9 +48,29 @@ In the frontend, call the API through `packages/frontend/src/api.js` (`api.login
 
 To present the app, follow [DEMO.md](DEMO.md).
 
+## CI and deployment (TE8)
+
+**Live app:** _added after the first deploy_
+
+**CI:** [`.github/workflows/ci-testing.yml`](.github/workflows/ci-testing.yml) ("CI Testing") runs on every pull request and every push to `main`: `npm ci`, `npm run build`, `npm run lint` (ESLint, oxlint, and `prettier --check .`), then `npm test`. The tests never need Supabase (see [TESTING.md](TESTING.md)). If the Prettier check fails, run `npm run format` and commit.
+
+**Deployment:** [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs after CI Testing passes on a push to `main` and deploys that commit to [Vercel](https://vercel.com). Vercel's own Git deploys are off in [`vercel.json`](vercel.json), so only commits that pass CI go live. The website and the API share one domain: the website is the static build in `packages/frontend/dist`, and every `/api/*` request goes to one serverless function, [`api/index.mjs`](api/index.mjs), which runs the same Express app as `npm run dev` (both build it with `createAppFromEnv()`). No CORS or API URL settings are needed.
+
+Environment variables on the Vercel project (Settings → Environment Variables → Production), never in git:
+
+| Name                              | Value                                                                                    |
+| --------------------------------- | ---------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                    | The Supabase **transaction pooler** connection string (port 6543), made for serverless  |
+| `TOKEN_SECRET`                    | A long random string. Production refuses to start without it                             |
+| `DB_POOL_MAX`                     | `3`, so many short-lived functions don't use up Supabase's connections                   |
+| `PLAID_CLIENT_ID`, `PLAID_SECRET` | Optional, turns on bank connections                                                      |
+
+GitHub repository secrets for the deploy workflow: `VERCEL_TOKEN` (Vercel → Account Settings → Tokens), plus `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` (from `.vercel/project.json` after `npx vercel link`; `.vercel/` is git-ignored).
+
 ## Layout
 
 ```
+api/          Vercel serverless function: the whole API (see CI and deployment)
 packages/
   backend/    Express REST API + Supabase PostgreSQL
     src/
