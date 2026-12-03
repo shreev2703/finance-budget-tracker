@@ -1,6 +1,6 @@
 # LedgerLogic (finance-budget-tracker)
 
-[![CI](https://github.com/shreev2703/finance-budget-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/shreev2703/finance-budget-tracker/actions/workflows/ci.yml)
+[![CI Testing](https://github.com/shreev2703/finance-budget-tracker/actions/workflows/ci-testing.yml/badge.svg)](https://github.com/shreev2703/finance-budget-tracker/actions/workflows/ci-testing.yml)
 
 A budget tracker for college students: log income and expenses, see your balance, and get warned before you blow a category budget.
 
