@@ -48,6 +48,27 @@ In the frontend, call the API through `packages/frontend/src/api.js` (`api.login
 
 To present the app, follow [DEMO.md](DEMO.md).
 
+## CI and deployment (TE8)
+
+**CI:** [`.github/workflows/ci-testing.yml`](.github/workflows/ci-testing.yml) ("CI Testing") runs on every pull request and every push to `main`: `npm ci`, `npm run build`, `npm run lint` (ESLint, oxlint, and `prettier --check .`), then `npm test`. The tests never need Supabase (see [TESTING.md](TESTING.md)). Run `npm run format` before pushing if the Prettier check fails.
+
+**Deployment:** when CI Testing passes on `main`, GitHub Actions deploys the API to an Azure Web App and the website to an Azure Static Web App. Both use the shared Supabase database through the API.
+
+- Website: _added after the first deploy_
+- API: _added after the first deploy_ (health check at `/api/health`)
+
+Settings on the Azure Web App (Settings → Environment variables), never in git:
+
+| Name | Value |
+| --- | --- |
+| `DATABASE_URL` | The Supabase transaction-pooler connection string (port 6543) |
+| `TOKEN_SECRET` | A long random string. Production refuses to start without it |
+| `NODE_ENV` | `production` |
+| `CORS_ORIGIN` | The website's address, e.g. `https://<name>.azurestaticapps.net`, so the browser lets it call the API |
+| `PLAID_CLIENT_ID`, `PLAID_SECRET` | Optional, turns on bank connections |
+
+The website is built with `VITE_API_URL` set to the API's address (a GitHub Actions repository variable), so it calls `https://<api>/api/...` instead of the Vite proxy. The API listens on the port Azure assigns (`PORT`) in production, and on 3001 locally.
+
 ## Layout
 
 ```
@@ -59,7 +80,7 @@ packages/
       services/      validation and business logic
       domain/        budget rules (remaining, 80% warning, over limit)
       routes/        HTTP endpoints
-      middleware/    authentication, error handling
+      middleware/    authentication, CORS, error handling
     test/            API tests (node --test)
   frontend/   React SPA (see docs/architecture/frontend.md)
 ```

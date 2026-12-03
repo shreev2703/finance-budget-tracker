@@ -13,10 +13,14 @@ import { plaidRouter } from './routes/plaid.js';
 import { createBankRepository } from './repositories/bankRepository.js';
 import { createPlaidService } from './services/plaidService.js';
 import { authenticate } from './middleware/authenticate.js';
+import { cors } from './middleware/cors.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 
 /** Wires PostgreSQL repositories -> services -> routes. */
-export function createApp(db, { tokenSecret, plaid = null, plaidTokenKey }) {
+export function createApp(
+  db,
+  { tokenSecret, plaid = null, plaidTokenKey, corsOrigin },
+) {
   const transactions = createTransactionRepository(db);
   const categories = createCategoryRepository(db);
   const plaidService = plaid
@@ -35,6 +39,8 @@ export function createApp(db, { tokenSecret, plaid = null, plaidTokenKey }) {
   });
 
   const app = express();
+  // Before everything else, so a preflight is answered before any token check.
+  app.use('/api', cors(corsOrigin));
   app.use(express.json());
   // Financial data must not stay in the browser's cache after logging out.
   app.use('/api', (req, res, next) => {
