@@ -1,5 +1,4 @@
 // API client for the LedgerLogic backend. Every call goes through /api (proxied to port 3001 by Vite).
-// The deployed build sets VITE_API_URL to the API's own domain, e.g. https://ledgerlogic-api.azurewebsites.net.
 // Money comes back from the API in cents; use centsToDollars() to display it.
 // Run with VITE_DEMO=1 to use browser-only demo data instead of the backend.
 import { ApiError, errorMessages } from "./apiError.js";
@@ -9,7 +8,6 @@ import { clearToken, getToken, setToken } from "./token.js";
 export { ApiError, errorMessages };
 
 const isDemo = import.meta.env.VITE_DEMO === "1";
-const apiBase = `${(import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "")}/api`;
 
 export const centsToDollars = (cents) => cents / 100;
 
@@ -26,7 +24,7 @@ async function request(path, { method = "GET", body } = {}) {
   if (body) headers["Content-Type"] = "application/json";
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const res = await fetch(`${apiBase}${path}`, {
+  const res = await fetch(`/api${path}`, {
     method,
     headers,
     body: body ? JSON.stringify(body) : undefined,
