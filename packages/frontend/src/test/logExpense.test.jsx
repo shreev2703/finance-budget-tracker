@@ -16,7 +16,9 @@ async function logInAsDemoStudent(user) {
 }
 
 function budgetCard(name) {
-  return screen.getByText(name, { selector: ".budget-card b" }).closest("article");
+  return screen
+    .getByText(name, { selector: ".budget-card b" })
+    .closest("article");
 }
 
 describe("US-01: log an expense", () => {
@@ -28,7 +30,9 @@ describe("US-01: log an expense", () => {
     // Before: the demo month's numbers.
     expect(screen.getByText("$720.00")).toBeInTheDocument();
     expect(screen.getByText("$446.17 left")).toBeInTheDocument();
-    expect(within(budgetCard("Groceries")).getByText("On track")).toBeInTheDocument();
+    expect(
+      within(budgetCard("Groceries")).getByText("On track"),
+    ).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "+ Add transaction" }));
     await user.type(screen.getByLabelText("Amount ($)"), "85");
@@ -40,9 +44,13 @@ describe("US-01: log an expense", () => {
     expect(await screen.findByText(/Costco run/)).toBeInTheDocument();
     expect(screen.getByText("$361.17 left")).toBeInTheDocument();
     const groceries = budgetCard("Groceries");
-    expect(within(groceries).getByText("$165.85 of $200.00")).toBeInTheDocument();
+    expect(
+      within(groceries).getByText("$165.85 of $200.00"),
+    ).toBeInTheDocument();
     expect(within(groceries).getByText("Near limit")).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Add transaction" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "Add transaction" }),
+    ).not.toBeInTheDocument();
 
     expect(backend.transactions.at(-1)).toMatchObject({
       type: "EXPENSE",
@@ -65,7 +73,9 @@ describe("US-01: log an expense", () => {
       "amount must be a positive number",
     );
     // The form stays open so the student can fix it, and the totals did not change.
-    expect(screen.getByRole("heading", { name: "Add transaction" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Add transaction" }),
+    ).toBeInTheDocument();
     expect(screen.getByText("$446.17 left")).toBeInTheDocument();
     expect(backend.transactions).toHaveLength(savedBefore);
   });

@@ -19,7 +19,9 @@ describe("US-07: log in", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Incorrect email or password.",
     );
-    expect(screen.getByRole("heading", { name: "Log in to LedgerLogic" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Log in to LedgerLogic" }),
+    ).toBeInTheDocument();
     expect(screen.queryByText(/Welcome back/)).not.toBeInTheDocument();
     // The password box is cleared so it can be typed again.
     expect(screen.getByLabelText("Password")).toHaveValue("");
@@ -34,14 +36,18 @@ describe("US-07: log in", () => {
     await user.type(screen.getByLabelText("Password"), DEMO.password);
     await user.click(screen.getByRole("button", { name: "Log In" }));
     expect(
-      await screen.findByRole("heading", { name: "Welcome back, Demo Student!" }),
+      await screen.findByRole("heading", {
+        name: "Welcome back, Demo Student!",
+      }),
     ).toBeInTheDocument();
 
     // Simulate a page refresh: a new App with the token still in the browser.
     unmount();
     render(<App />);
     expect(
-      await screen.findByRole("heading", { name: "Welcome back, Demo Student!" }),
+      await screen.findByRole("heading", {
+        name: "Welcome back, Demo Student!",
+      }),
     ).toBeInTheDocument();
     expect(screen.queryByLabelText("Password")).not.toBeInTheDocument();
   });

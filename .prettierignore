@@ -1,0 +1,6 @@
+# Generated, or written in a format Prettier would reflow (the SRD HTML is hand-formatted to match the course template).
+docs/
+*.md
+*.html
+*.svg
+package-lock.json

@@ -10,9 +10,7 @@ export function Funds({ go }) {
         <div className="title">
           <p>Investing · {todayLabel()}</p>
           <h1>My funds</h1>
-          <span>
-            See what you’ve invested and how your funds have changed.
-          </span>
+          <span>See what you’ve invested and how your funds have changed.</span>
         </div>
 
         <section className="portfolio">

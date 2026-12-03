@@ -19,11 +19,12 @@ function Side({ page, go }) {
 
         <button
           onClick={() => go(PAGES.INVESTING)}
-          className={page === PAGES.INVESTING || page === PAGES.FUNDS ? "selected" : ""}
+          className={
+            page === PAGES.INVESTING || page === PAGES.FUNDS ? "selected" : ""
+          }
         >
           ⌁ <span>Investing</span>
         </button>
-
       </nav>
 
       <div className="portal">

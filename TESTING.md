@@ -18,7 +18,7 @@ No database setup is needed. `npm test` never connects to the team's Supabase pr
 | `npm test -w frontend` | Every `packages/frontend/src/**/*.test.{js,jsx}` file with Vitest (jsdom) |
 | `npm run lint` | ESLint (backend) and oxlint (frontend) |
 
-CI (`.github/workflows/ci.yml`) runs lint, the backend tests on a real Postgres 16 server, then every test the way a laptop runs them (backend on PGlite, plus the UI tests), then the frontend build, on every pull request and every push to `main`.
+CI (`.github/workflows/ci-testing.yml`, "CI Testing") runs `npm ci`, the frontend build, lint (ESLint, oxlint and `prettier --check`), the backend tests on a real Postgres 16 server, then every test the way a laptop runs them (backend on PGlite, plus the UI tests), on every pull request and every push to `main`.
 
 ## Tools
 

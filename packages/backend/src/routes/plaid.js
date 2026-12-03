@@ -9,7 +9,8 @@ import { HttpError } from '../middleware/errorHandler.js';
 export function plaidRouter({ plaidService }) {
   const router = Router();
   const enabled = () => {
-    if (!plaidService) throw new HttpError(404, 'Bank connections are not set up.');
+    if (!plaidService)
+      throw new HttpError(404, 'Bank connections are not set up.');
     return plaidService;
   };
 

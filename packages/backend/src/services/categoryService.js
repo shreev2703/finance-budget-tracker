@@ -43,7 +43,7 @@ export function createCategoryService({ categories }) {
 
     async remove(userId, id) {
       const category = await findOwned(userId, id);
-      if (await categories.transactionCount(category.id, userId) > 0) {
+      if ((await categories.transactionCount(category.id, userId)) > 0) {
         throw new HttpError(
           409,
           `"${category.name}" has transactions, so it can't be deleted`,

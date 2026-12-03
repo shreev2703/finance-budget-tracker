@@ -39,18 +39,49 @@ test('pending and zero-amount transactions are skipped', () => {
 });
 
 test('the merchant name is preferred for the note, and long notes are cut to 200 characters', () => {
-  assert.equal(toLedgerTransaction(tx({ merchant_name: 'Safeway' })).note, 'Safeway');
-  assert.equal(toLedgerTransaction(tx({ name: 'x'.repeat(250) })).note.length, 200);
+  assert.equal(
+    toLedgerTransaction(tx({ merchant_name: 'Safeway' })).note,
+    'Safeway',
+  );
+  assert.equal(
+    toLedgerTransaction(tx({ name: 'x'.repeat(250) })).note.length,
+    200,
+  );
 });
 
 test('Plaid categories map to our expense categories, detailed before primary', () => {
-  const pfc = (primary, detailed) => ({ personal_finance_category: { primary, detailed } });
-  assert.equal(expenseCategoryFor(pfc('FOOD_AND_DRINK', 'FOOD_AND_DRINK_GROCERIES')), 'Groceries');
-  assert.equal(expenseCategoryFor(pfc('FOOD_AND_DRINK', 'FOOD_AND_DRINK_RESTAURANT')), 'Dining Out');
-  assert.equal(expenseCategoryFor(pfc('TRANSPORTATION', 'TRANSPORTATION_GAS')), 'Transportation');
-  assert.equal(expenseCategoryFor(pfc('ENTERTAINMENT', 'ENTERTAINMENT_MUSIC')), 'Entertainment');
-  assert.equal(expenseCategoryFor(pfc('GENERAL_MERCHANDISE', 'GENERAL_MERCHANDISE_BOOKSTORES_AND_NEWSSTANDS')), 'Textbooks & Supplies');
-  assert.equal(expenseCategoryFor(pfc('RENT_AND_UTILITIES', 'RENT_AND_UTILITIES_RENT')), OTHER_EXPENSE);
+  const pfc = (primary, detailed) => ({
+    personal_finance_category: { primary, detailed },
+  });
+  assert.equal(
+    expenseCategoryFor(pfc('FOOD_AND_DRINK', 'FOOD_AND_DRINK_GROCERIES')),
+    'Groceries',
+  );
+  assert.equal(
+    expenseCategoryFor(pfc('FOOD_AND_DRINK', 'FOOD_AND_DRINK_RESTAURANT')),
+    'Dining Out',
+  );
+  assert.equal(
+    expenseCategoryFor(pfc('TRANSPORTATION', 'TRANSPORTATION_GAS')),
+    'Transportation',
+  );
+  assert.equal(
+    expenseCategoryFor(pfc('ENTERTAINMENT', 'ENTERTAINMENT_MUSIC')),
+    'Entertainment',
+  );
+  assert.equal(
+    expenseCategoryFor(
+      pfc(
+        'GENERAL_MERCHANDISE',
+        'GENERAL_MERCHANDISE_BOOKSTORES_AND_NEWSSTANDS',
+      ),
+    ),
+    'Textbooks & Supplies',
+  );
+  assert.equal(
+    expenseCategoryFor(pfc('RENT_AND_UTILITIES', 'RENT_AND_UTILITIES_RENT')),
+    OTHER_EXPENSE,
+  );
   assert.equal(expenseCategoryFor({}), OTHER_EXPENSE);
 });
 
@@ -64,5 +95,7 @@ test('the token box encrypts, decrypts, and refuses a different key or a tampere
   const [v, iv, tag, data] = sealed.split(':');
   const flipped = Buffer.from(data, 'base64');
   flipped[0] ^= 1;
-  assert.throws(() => box.open([v, iv, tag, flipped.toString('base64')].join(':')));
+  assert.throws(() =>
+    box.open([v, iv, tag, flipped.toString('base64')].join(':')),
+  );
 });

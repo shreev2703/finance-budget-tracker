@@ -21,20 +21,35 @@ describe("Account settings", () => {
     const user = userEvent.setup();
     await openAccount(user);
 
-    await user.type(screen.getByLabelText("Current password"), "not-my-password");
-    await user.type(screen.getByLabelText("New password"), "a-brand-new-password");
+    await user.type(
+      screen.getByLabelText("Current password"),
+      "not-my-password",
+    );
+    await user.type(
+      screen.getByLabelText("New password"),
+      "a-brand-new-password",
+    );
     await user.click(screen.getByRole("button", { name: "Change password" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Current password is incorrect.");
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Current password is incorrect.",
+    );
     expect(backend.password).toBe(DEMO.password);
     // Still logged in: a wrong password here must not log the user out.
-    expect(screen.getByRole("heading", { name: "Welcome back, Demo Student!" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Welcome back, Demo Student!" }),
+    ).toBeInTheDocument();
 
     await user.clear(screen.getByLabelText("Current password"));
     await user.type(screen.getByLabelText("Current password"), DEMO.password);
     await user.clear(screen.getByLabelText("New password"));
-    await user.type(screen.getByLabelText("New password"), "a-brand-new-password");
+    await user.type(
+      screen.getByLabelText("New password"),
+      "a-brand-new-password",
+    );
     await user.click(screen.getByRole("button", { name: "Change password" }));
-    expect(await screen.findByRole("status")).toHaveTextContent("Your password was changed.");
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      "Your password was changed.",
+    );
     expect(backend.password).toBe("a-brand-new-password");
   });
 
@@ -44,7 +59,10 @@ describe("Account settings", () => {
     const user = userEvent.setup();
     await openAccount(user);
 
-    await user.type(screen.getByLabelText("Password to confirm"), DEMO.password);
+    await user.type(
+      screen.getByLabelText("Password to confirm"),
+      DEMO.password,
+    );
     await user.click(screen.getByRole("button", { name: "Delete my account" }));
 
     expect(confirm).toHaveBeenCalledOnce();
@@ -60,10 +78,15 @@ describe("Account settings", () => {
     const user = userEvent.setup();
     await openAccount(user);
 
-    await user.type(screen.getByLabelText("Password to confirm"), DEMO.password);
+    await user.type(
+      screen.getByLabelText("Password to confirm"),
+      DEMO.password,
+    );
     await user.click(screen.getByRole("button", { name: "Delete my account" }));
 
     expect(backend.deleted).toBe(false);
-    expect(screen.getByRole("heading", { name: "Account" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Account" }),
+    ).toBeInTheDocument();
   });
 });

@@ -89,7 +89,10 @@ export function createAuthService({ users, tokenSecret }) {
           'New password must be different from the current one.',
         ]);
       }
-      await users.updatePasswordHash(userId, await bcrypt.hash(newPassword, BCRYPT_ROUNDS));
+      await users.updatePasswordHash(
+        userId,
+        await bcrypt.hash(newPassword, BCRYPT_ROUNDS),
+      );
     },
 
     /** US-07: deletes the account and all of its data, after confirming the password. */

@@ -24,8 +24,10 @@ export function createBudgetService({ transactions, budgets, categories }) {
       totals.balanceCents = totals.incomeCents - totals.expenseCents;
 
       const spent = new Map(
-        (await transactions.spentByCategory(userId, period))
-          .map((r) => [r.categoryId, r.spentCents]),
+        (await transactions.spentByCategory(userId, period)).map((r) => [
+          r.categoryId,
+          r.spentCents,
+        ]),
       );
       const items = (await budgets.listForPeriod(userId, period)).map((b) => {
         const spentCents = spent.get(b.categoryId) ?? 0;

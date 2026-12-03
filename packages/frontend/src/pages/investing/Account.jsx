@@ -21,7 +21,6 @@ export function Account({ setStep }) {
           <b>◉ Chase College Checking · 4821</b>
           <small>Checking · Linked · Sample account</small>
         </span>
-
         Selected
       </button>
 

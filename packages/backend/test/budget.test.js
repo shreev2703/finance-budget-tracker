@@ -45,20 +45,34 @@ test('limitError accepts positive dollar limits up to the maximum', () => {
 
 test('limitError rejects zero, negative, non-numbers, sub-cent, and too large', () => {
   for (const bad of [0, -5, NaN, Infinity, 0.004]) {
-    assert.equal(limitError(bad), 'limit must be a positive number', String(bad));
+    assert.equal(
+      limitError(bad),
+      'limit must be a positive number',
+      String(bad),
+    );
   }
   assert.equal(limitError(MAX_LIMIT_DOLLARS + 1), 'limit is too large');
 });
 
 test('periodError only accepts YYYY-MM with a real month', () => {
   assert.equal(periodError('2026-11'), null);
-  for (const bad of ['2026-13', '2026-00', '2026-1', '11-2026', 202611, undefined]) {
+  for (const bad of [
+    '2026-13',
+    '2026-00',
+    '2026-1',
+    '11-2026',
+    202611,
+    undefined,
+  ]) {
     assert.equal(periodError(bad), 'period must be YYYY-MM', String(bad));
   }
 });
 
 test('budgetCategoryError only allows the user’s own expense categories (US-08)', () => {
-  assert.equal(budgetCategoryError({ name: 'Groceries', type: 'EXPENSE' }), null);
+  assert.equal(
+    budgetCategoryError({ name: 'Groceries', type: 'EXPENSE' }),
+    null,
+  );
   assert.equal(
     budgetCategoryError({ name: 'Allowance', type: 'INCOME' }),
     'category "Allowance" is not an expense category',

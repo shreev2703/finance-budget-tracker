@@ -1,4 +1,9 @@
-import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
+import {
+  createCipheriv,
+  createDecipheriv,
+  createHash,
+  randomBytes,
+} from 'node:crypto';
 import { HttpError } from '../middleware/errorHandler.js';
 import { toLedgerTransaction } from '../domain/bankImport.js';
 
@@ -10,20 +15,31 @@ const MAX_PAGES = 50; // a safety stop for one sync: 50 pages of 100 transaction
  * one key can't be read with another, so changing the key means reconnecting.
  */
 export function createTokenBox(secret) {
-  const key = createHash('sha256').update(`ledgerlogic-plaid:${secret}`).digest();
+  const key = createHash('sha256')
+    .update(`ledgerlogic-plaid:${secret}`)
+    .digest();
   return {
     seal(plain) {
       const iv = randomBytes(12);
       const cipher = createCipheriv('aes-256-gcm', key, iv);
-      const data = Buffer.concat([cipher.update(plain, 'utf8'), cipher.final()]);
-      return ['v1', iv, cipher.getAuthTag(), data].map((part) =>
-        typeof part === 'string' ? part : part.toString('base64'),
-      ).join(':');
+      const data = Buffer.concat([
+        cipher.update(plain, 'utf8'),
+        cipher.final(),
+      ]);
+      return ['v1', iv, cipher.getAuthTag(), data]
+        .map((part) =>
+          typeof part === 'string' ? part : part.toString('base64'),
+        )
+        .join(':');
     },
     open(sealed) {
       const [version, iv, tag, data] = sealed.split(':');
       if (version !== 'v1') throw new Error('Unknown token format');
-      const decipher = createDecipheriv('aes-256-gcm', key, Buffer.from(iv, 'base64'));
+      const decipher = createDecipheriv(
+        'aes-256-gcm',
+        key,
+        Buffer.from(iv, 'base64'),
+      );
       decipher.setAuthTag(Buffer.from(tag, 'base64'));
       return Buffer.concat([
         decipher.update(Buffer.from(data, 'base64')),
@@ -48,14 +64,20 @@ export function createPlaidService({ plaid, bank, categories, tokenSecret }) {
     const key = `${type}:${name}`;
     if (!cache.has(key)) {
       const found = await categories.findByName(userId, name);
-      cache.set(key, (found ?? (await categories.create(userId, name, type))).id);
+      cache.set(
+        key,
+        (found ?? (await categories.create(userId, name, type))).id,
+      );
     }
     return cache.get(key);
   }
 
   return {
     async status(userId) {
-      return { enabled: true, connected: Boolean(await bank.findConnection(userId)) };
+      return {
+        enabled: true,
+        connected: Boolean(await bank.findConnection(userId)),
+      };
     },
 
     async createLinkToken(userId) {
@@ -76,7 +98,11 @@ export function createPlaidService({ plaid, bank, categories, tokenSecret }) {
       } catch (error) {
         throw bankError(error);
       }
-      await bank.saveConnection(userId, exchanged.itemId, box.seal(exchanged.accessToken));
+      await bank.saveConnection(
+        userId,
+        exchanged.itemId,
+        box.seal(exchanged.accessToken),
+      );
       return { connected: true };
     },
 

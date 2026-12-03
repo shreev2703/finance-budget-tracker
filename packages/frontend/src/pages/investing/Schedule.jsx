@@ -16,7 +16,6 @@ export function Schedule({ setStep }) {
       <div className="two">
         <label>
           Frequency
-
           <select>
             <option>Monthly</option>
           </select>
@@ -24,7 +23,6 @@ export function Schedule({ setStep }) {
 
         <label>
           Day of month
-
           <select>
             <option>5th</option>
           </select>
@@ -33,17 +31,16 @@ export function Schedule({ setStep }) {
 
       <button className="fund-choice selected">
         <b>◉</b>
-
         <span>
           <strong>Monthly</strong>
           <small>Transfers repeat on the 5th of every month.</small>
         </span>
-
         ✓
       </button>
 
       <div className="notice">
-        ◉ &nbsp; Your first transfer will be scheduled for {firstTransferLabel()}.
+        ◉ &nbsp; Your first transfer will be scheduled for{" "}
+        {firstTransferLabel()}.
       </div>
 
       <div className="modal-actions">

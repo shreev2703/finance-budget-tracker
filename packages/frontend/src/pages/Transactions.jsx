@@ -75,7 +75,10 @@ export function Transactions({ go }) {
         <div className="filters">
           <label>
             Category
-            <select value={filters.categoryId} onChange={setFilter("categoryId")}>
+            <select
+              value={filters.categoryId}
+              onChange={setFilter("categoryId")}
+            >
               <option value="">All categories</option>
               {categories.map((category) => (
                 <option key={category.id} value={category.id}>
@@ -87,7 +90,11 @@ export function Transactions({ go }) {
 
           <label>
             From
-            <input type="date" value={filters.from} onChange={setFilter("from")} />
+            <input
+              type="date"
+              value={filters.from}
+              onChange={setFilter("from")}
+            />
           </label>
 
           <label>
@@ -115,7 +122,9 @@ export function Transactions({ go }) {
           )}
           {!error && !loading && transactions.length === 0 && (
             <p className="dashboard-state">
-              {filtering ? "No transactions match these filters." : "No transactions yet."}
+              {filtering
+                ? "No transactions match these filters."
+                : "No transactions yet."}
             </p>
           )}
         </TransactionList>

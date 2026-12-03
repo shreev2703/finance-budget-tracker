@@ -20,10 +20,18 @@ test('a non-owner role like Supabase "anon" can neither read nor write any table
     // CREATE ROLE is rolled back with the transaction, so nothing is left behind.
     await client.query(`CREATE ROLE ${role} NOLOGIN`);
     await client.query(`GRANT USAGE ON SCHEMA ${schema} TO ${role}`);
-    await client.query(`GRANT ALL ON ALL TABLES IN SCHEMA ${schema} TO ${role}`);
+    await client.query(
+      `GRANT ALL ON ALL TABLES IN SCHEMA ${schema} TO ${role}`,
+    );
     await client.query(`SET LOCAL ROLE ${role}`);
 
-    for (const table of ['users', 'categories', 'transactions', 'budgets', 'bank_connections']) {
+    for (const table of [
+      'users',
+      'categories',
+      'transactions',
+      'budgets',
+      'bank_connections',
+    ]) {
       const result = await client.query(
         `SELECT COUNT(*)::integer AS n FROM ${table}`,
       );

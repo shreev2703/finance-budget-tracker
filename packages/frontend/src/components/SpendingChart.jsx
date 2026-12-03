@@ -1,4 +1,4 @@
-import { money } from '../format.js';
+import { money } from "../format.js";
 
 /** US-05: this month's spending per category, largest first, as one-hue horizontal bars. */
 export function SpendingChart({ spending }) {

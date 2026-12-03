@@ -67,7 +67,11 @@ export function TransactionForm({ categories, transaction, onClose, onSaved }) {
 
       <h2>{isEdit ? "Edit transaction" : "Add transaction"}</h2>
 
-      <div className="type-toggle" role="radiogroup" aria-label="Transaction type">
+      <div
+        className="type-toggle"
+        role="radiogroup"
+        aria-label="Transaction type"
+      >
         {["EXPENSE", "INCOME"].map((option) => (
           <Button
             key={option}

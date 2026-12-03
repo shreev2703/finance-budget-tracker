@@ -14,7 +14,9 @@ export const todayLabel = () => longDate.format(new Date());
 // The investing mockup's first transfer: the 5th of next month.
 export const firstTransferLabel = () => {
   const today = new Date();
-  return longDate.format(new Date(today.getFullYear(), today.getMonth() + 1, 5));
+  return longDate.format(
+    new Date(today.getFullYear(), today.getMonth() + 1, 5),
+  );
 };
 
 export const formatPeriod = (period) =>

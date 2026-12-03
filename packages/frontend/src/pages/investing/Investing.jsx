@@ -24,9 +24,7 @@ export function Investing({ go, step = 0, setStep }) {
         <div className="title">
           <p>Investing · {todayLabel()}</p>
           <h1>Automatic investing</h1>
-          <span>
-            Build wealth gradually with a simple, recurring plan.
-          </span>
+          <span>Build wealth gradually with a simple, recurring plan.</span>
         </div>
 
         {screens[step]}

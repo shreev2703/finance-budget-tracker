@@ -37,11 +37,15 @@ export function apiRouter({
   });
 
   router.post('/categories', async (req, res) => {
-    res.status(201).json(await categoryService.create(req.userId, req.body ?? {}));
+    res
+      .status(201)
+      .json(await categoryService.create(req.userId, req.body ?? {}));
   });
 
   router.put('/categories/:id', async (req, res) => {
-    res.json(await categoryService.rename(req.userId, req.params.id, req.body ?? {}));
+    res.json(
+      await categoryService.rename(req.userId, req.params.id, req.body ?? {}),
+    );
   });
 
   router.delete('/categories/:id', async (req, res) => {
@@ -55,7 +59,13 @@ export function apiRouter({
       Math.max(Number(req.query.limit) || DEFAULT_LIMIT, 1),
       MAX_LIMIT,
     );
-    res.json(await transactionService.list(req.userId, limit, { categoryId, from, to }));
+    res.json(
+      await transactionService.list(req.userId, limit, {
+        categoryId,
+        from,
+        to,
+      }),
+    );
   });
 
   router.post('/transactions', async (req, res) => {
@@ -63,7 +73,9 @@ export function apiRouter({
   });
 
   router.put('/transactions/:id', async (req, res) => {
-    res.json(await transactionService.update(req.userId, req.params.id, req.body));
+    res.json(
+      await transactionService.update(req.userId, req.params.id, req.body),
+    );
   });
 
   router.delete('/transactions/:id', async (req, res) => {
@@ -76,7 +88,9 @@ export function apiRouter({
   });
 
   router.get('/reports/spending-by-category', async (req, res) => {
-    res.json(await budgetService.spendingByCategory(req.userId, periodFrom(req)));
+    res.json(
+      await budgetService.spendingByCategory(req.userId, periodFrom(req)),
+    );
   });
 
   router.post('/budgets', async (req, res) => {
@@ -86,7 +100,11 @@ export function apiRouter({
 
   router.put('/budgets/:id', async (req, res) => {
     res.json(
-      await budgetService.updateLimit(req.userId, req.params.id, req.body ?? {}),
+      await budgetService.updateLimit(
+        req.userId,
+        req.params.id,
+        req.body ?? {},
+      ),
     );
   });
 

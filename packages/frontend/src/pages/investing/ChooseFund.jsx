@@ -10,13 +10,10 @@ export function ChooseFund({ setStep }) {
 
       <b className="eyebrow">▣</b>
       <h2>Choose an index fund</h2>
-      <p>
-        Pick a fund to invest in. These are diversified, low-cost options.
-      </p>
+      <p>Pick a fund to invest in. These are diversified, low-cost options.</p>
 
       <label>
         Fund type
-
         <select>
           <option>All fund types</option>
         </select>
@@ -24,14 +21,12 @@ export function ChooseFund({ setStep }) {
 
       <button className="fund-choice selected">
         <b>VTI</b>
-
         <span>
           <strong>Vanguard Total Stock Market ETF</strong>
           <small>
             Tracks the entire U.S. stock market · 0.03% expense ratio
           </small>
         </span>
-
         ✓
       </button>
 

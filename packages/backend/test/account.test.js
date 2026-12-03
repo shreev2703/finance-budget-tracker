@@ -34,10 +34,14 @@ const send = (method, path, body, token) =>
   });
 
 const signUp = async (email, password = 'first-password') =>
-  (await (await send('POST', '/auth/register', { email, password, name: 'Student' })).json())
-    .token;
+  (
+    await (
+      await send('POST', '/auth/register', { email, password, name: 'Student' })
+    ).json()
+  ).token;
 
-const logIn = (email, password) => send('POST', '/auth/login', { email, password });
+const logIn = (email, password) =>
+  send('POST', '/auth/login', { email, password });
 
 test('PUT /auth/password changes the password: the old one stops working, the new one works', async () => {
   const token = await signUp('change@student.edu');
@@ -48,8 +52,14 @@ test('PUT /auth/password changes the password: the old one stops working, the ne
     token,
   );
   assert.equal(res.status, 204);
-  assert.equal((await logIn('change@student.edu', 'first-password')).status, 401);
-  assert.equal((await logIn('change@student.edu', 'second-password')).status, 200);
+  assert.equal(
+    (await logIn('change@student.edu', 'first-password')).status,
+    401,
+  );
+  assert.equal(
+    (await logIn('change@student.edu', 'second-password')).status,
+    200,
+  );
 });
 
 test('PUT /auth/password needs the right current password and a valid new one (400)', async () => {
@@ -70,7 +80,9 @@ test('PUT /auth/password needs the right current password and a valid new one (4
     token,
   );
   assert.equal(short.status, 400);
-  assert.deepEqual((await short.json()).details, ['Password must be at least 8 characters.']);
+  assert.deepEqual((await short.json()).details, [
+    'Password must be at least 8 characters.',
+  ]);
 
   const same = await send(
     'PUT',
@@ -81,26 +93,53 @@ test('PUT /auth/password needs the right current password and a valid new one (4
   assert.equal(same.status, 400);
 
   // None of those changed anything.
-  assert.equal((await logIn('strict@student.edu', 'first-password')).status, 200);
+  assert.equal(
+    (await logIn('strict@student.edu', 'first-password')).status,
+    200,
+  );
 });
 
 test('DELETE /auth/me removes the account and all its data, and the token stops working', async () => {
   const token = await signUp('leaving@student.edu');
-  const [category] = await (await send('GET', '/categories', undefined, token)).json();
+  const [category] = await (
+    await send('GET', '/categories', undefined, token)
+  ).json();
   await send(
     'POST',
     '/transactions',
-    { amount: 4, type: category.type, categoryId: category.id, date: '2026-11-02' },
+    {
+      amount: 4,
+      type: category.type,
+      categoryId: category.id,
+      date: '2026-11-02',
+    },
     token,
   );
 
-  assert.equal((await send('DELETE', '/auth/me', { password: 'wrong' }, token)).status, 400);
-  assert.equal((await send('GET', '/transactions', undefined, token)).status, 200);
+  assert.equal(
+    (await send('DELETE', '/auth/me', { password: 'wrong' }, token)).status,
+    400,
+  );
+  assert.equal(
+    (await send('GET', '/transactions', undefined, token)).status,
+    200,
+  );
 
-  const res = await send('DELETE', '/auth/me', { password: 'first-password' }, token);
+  const res = await send(
+    'DELETE',
+    '/auth/me',
+    { password: 'first-password' },
+    token,
+  );
   assert.equal(res.status, 204);
-  assert.equal((await send('GET', '/transactions', undefined, token)).status, 401);
-  assert.equal((await logIn('leaving@student.edu', 'first-password')).status, 401);
+  assert.equal(
+    (await send('GET', '/transactions', undefined, token)).status,
+    401,
+  );
+  assert.equal(
+    (await logIn('leaving@student.edu', 'first-password')).status,
+    401,
+  );
 
   const { rows } = await db.query(
     `SELECT (SELECT COUNT(*) FROM users WHERE email = $1)
@@ -108,7 +147,11 @@ test('DELETE /auth/me removes the account and all its data, and the token stops 
           + (SELECT COUNT(*) FROM transactions t LEFT JOIN users u ON u.id = t.user_id WHERE u.id IS NULL) AS n`,
     ['leaving@student.edu'],
   );
-  assert.equal(Number(rows[0].n), 0, 'no user, and no categories or transactions left behind');
+  assert.equal(
+    Number(rows[0].n),
+    0,
+    'no user, and no categories or transactions left behind',
+  );
 });
 
 test('deleting one account leaves other accounts alone', async () => {
