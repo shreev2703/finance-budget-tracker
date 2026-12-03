@@ -18,7 +18,6 @@ export function Amount({ setStep }) {
 
       <label>
         Amount per transfer
-
         <div className="currency">
           <span>$</span>
           <input value="50.00" readOnly />

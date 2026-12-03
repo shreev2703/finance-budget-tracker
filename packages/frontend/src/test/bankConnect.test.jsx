@@ -9,7 +9,10 @@ import { DEMO, installFakeBackend } from "./fakeBackend.js";
 vi.mock("react-plaid-link", () => ({
   usePlaidLink: ({ token, onSuccess }) => ({
     ready: true,
-    open: () => onSuccess(token === "link-sandbox-test" ? "public-sandbox-test" : "wrong"),
+    open: () =>
+      onSuccess(
+        token === "link-sandbox-test" ? "public-sandbox-test" : "wrong",
+      ),
   }),
 }));
 
@@ -28,7 +31,9 @@ describe("US-10: connect a bank", () => {
     await logIn(user);
     expect(screen.getByText("$446.17 left")).toBeInTheDocument();
 
-    await user.click(await screen.findByRole("button", { name: "Connect bank" }));
+    await user.click(
+      await screen.findByRole("button", { name: "Connect bank" }),
+    );
 
     expect(await screen.findByRole("status")).toHaveTextContent(
       "Imported 1 transaction from your bank.",
@@ -37,13 +42,19 @@ describe("US-10: connect a bank", () => {
     const groceries = screen
       .getByText("Groceries", { selector: ".budget-card b" })
       .closest("article");
-    expect(within(groceries).getByText("$122.95 of $200.00")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Import from bank" })).toBeInTheDocument();
+    expect(
+      within(groceries).getByText("$122.95 of $200.00"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Import from bank" }),
+    ).toBeInTheDocument();
     expect(backend.bankConnected).toBe(true);
 
     // Importing again finds nothing new and adds nothing.
     await user.click(screen.getByRole("button", { name: "Import from bank" }));
-    expect(await screen.findByText("Your bank has no new transactions.")).toBeInTheDocument();
+    expect(
+      await screen.findByText("Your bank has no new transactions."),
+    ).toBeInTheDocument();
     expect(screen.getByText("$404.07 left")).toBeInTheDocument();
   });
 
@@ -51,6 +62,8 @@ describe("US-10: connect a bank", () => {
     installFakeBackend();
     const user = userEvent.setup();
     await logIn(user);
-    expect(screen.queryByRole("button", { name: "Connect bank" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Connect bank" }),
+    ).not.toBeInTheDocument();
   });
 });

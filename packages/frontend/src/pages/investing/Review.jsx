@@ -37,8 +37,8 @@ export function Review({ setStep, go }) {
       </div>
 
       <label className="check">
-        <input type="checkbox" defaultChecked />
-        I authorize recurring $50.00 transfers from Chase College Checking.
+        <input type="checkbox" defaultChecked />I authorize recurring $50.00
+        transfers from Chase College Checking.
       </label>
 
       <div className="notice">

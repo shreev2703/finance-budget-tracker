@@ -90,7 +90,11 @@ export function BankConnect({ onImported }) {
         disabled={busy}
         onClick={status.connected ? importNow : startConnect}
       >
-        {busy ? "Working…" : status.connected ? "Import from bank" : "Connect bank"}
+        {busy
+          ? "Working…"
+          : status.connected
+            ? "Import from bank"
+            : "Connect bank"}
       </Button>
       {message && <p role="status">{message}</p>}
       {error && (

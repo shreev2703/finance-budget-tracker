@@ -10,7 +10,9 @@ export function createTransactionService({ transactions, categories }) {
   async function validOrThrow(userId, input) {
     const id = parseId(input?.categoryId);
     const category = id ? await categories.findForUser(id, userId) : undefined;
-    const { errors, transaction } = validateTransaction(input, (categoryId) => categoryId === id ? category : undefined);
+    const { errors, transaction } = validateTransaction(input, (categoryId) =>
+      categoryId === id ? category : undefined,
+    );
     if (errors.length) {
       throw new HttpError(400, 'Invalid transaction', errors);
     }
@@ -27,8 +29,10 @@ export function createTransactionService({ transactions, categories }) {
     const errors = [];
     if (
       categoryId &&
-      !(filters.categoryId &&
-        (await categories.findForUser(filters.categoryId, userId)))
+      !(
+        filters.categoryId &&
+        (await categories.findForUser(filters.categoryId, userId))
+      )
     ) {
       errors.push('categoryId must be one of your categories');
     }
@@ -47,11 +51,18 @@ export function createTransactionService({ transactions, categories }) {
 
   return {
     async list(userId, limit, filters = {}) {
-      return transactions.listForUser(userId, limit, await cleanFilters(userId, filters));
+      return transactions.listForUser(
+        userId,
+        limit,
+        await cleanFilters(userId, filters),
+      );
     },
 
     async create(userId, input) {
-      return transactions.create({ userId, ...await validOrThrow(userId, input) });
+      return transactions.create({
+        userId,
+        ...(await validOrThrow(userId, input)),
+      });
     },
 
     async update(userId, id, input) {
@@ -65,7 +76,7 @@ export function createTransactionService({ transactions, categories }) {
     },
 
     async remove(userId, id) {
-      if (!await transactions.remove(Number(id), userId)) {
+      if (!(await transactions.remove(Number(id), userId))) {
         throw new HttpError(404, 'Transaction not found');
       }
     },

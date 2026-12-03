@@ -35,7 +35,11 @@ export function AccountSettings({ onClose }) {
 
   async function deleteAccount(event) {
     event.preventDefault();
-    if (!window.confirm("Delete your account and all of its budgets and transactions? This cannot be undone.")) {
+    if (
+      !window.confirm(
+        "Delete your account and all of its budgets and transactions? This cannot be undone.",
+      )
+    ) {
       return;
     }
     setBusy(true);
@@ -92,7 +96,10 @@ export function AccountSettings({ onClose }) {
 
       <form onSubmit={deleteAccount} className="danger-zone">
         <h3>Delete account</h3>
-        <p>This permanently deletes your account, categories, budgets, and transactions.</p>
+        <p>
+          This permanently deletes your account, categories, budgets, and
+          transactions.
+        </p>
         <label>
           Password to confirm
           <input

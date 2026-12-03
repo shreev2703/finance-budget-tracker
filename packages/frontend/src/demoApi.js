@@ -3,7 +3,11 @@
 // without the backend. Any login works here because nothing leaves the browser.
 import { ApiError } from "./apiError.js";
 
-const DEMO_USER = { id: 1, email: "demo@ledgerlogic.app", name: "Demo Student" };
+const DEMO_USER = {
+  id: 1,
+  email: "demo@ledgerlogic.app",
+  name: "Demo Student",
+};
 const STORAGE_KEY = "ledgerlogic-demo-data-v1";
 
 const currentPeriod = () => new Date().toISOString().slice(0, 7);
@@ -241,7 +245,10 @@ export const demoApi = {
   // Demo mode has no real accounts, so these explain that instead of pretending to work.
   changePassword: () =>
     Promise.reject(
-      new ApiError(400, "Demo mode has no real account, so the password can't be changed."),
+      new ApiError(
+        400,
+        "Demo mode has no real account, so the password can't be changed.",
+      ),
     ),
   deleteAccount: () =>
     Promise.reject(
@@ -253,7 +260,9 @@ export const demoApi = {
   getTransactions: (limit = 50, { categoryId, from, to } = {}) => {
     if (from && to && from > to) {
       return Promise.reject(
-        new ApiError(400, "Invalid filter", ["The From date must not be after the To date."]),
+        new ApiError(400, "Invalid filter", [
+          "The From date must not be after the To date.",
+        ]),
       );
     }
     const rows = transactionsForDisplay(readData()).filter(
@@ -269,14 +278,20 @@ export const demoApi = {
     const data = readData();
     const spent = new Map();
     for (const transaction of data.transactions) {
-      if (transaction.type === "EXPENSE" && transaction.date.startsWith(period)) {
+      if (
+        transaction.type === "EXPENSE" &&
+        transaction.date.startsWith(period)
+      ) {
         spent.set(
           transaction.categoryId,
           (spent.get(transaction.categoryId) ?? 0) + transaction.amountCents,
         );
       }
     }
-    const totalCents = [...spent.values()].reduce((sum, cents) => sum + cents, 0);
+    const totalCents = [...spent.values()].reduce(
+      (sum, cents) => sum + cents,
+      0,
+    );
     const categories = [...spent]
       .map(([categoryId, spentCents]) => ({
         categoryId,
@@ -310,9 +325,7 @@ export const demoApi = {
     const errors = transactionErrors(data, input);
 
     if (errors.length) {
-      return Promise.reject(
-        new ApiError(400, "Invalid transaction", errors),
-      );
+      return Promise.reject(new ApiError(400, "Invalid transaction", errors));
     }
 
     const transaction = {
@@ -340,9 +353,7 @@ export const demoApi = {
     const errors = transactionErrors(data, input);
 
     if (errors.length) {
-      return Promise.reject(
-        new ApiError(400, "Invalid transaction", errors),
-      );
+      return Promise.reject(new ApiError(400, "Invalid transaction", errors));
     }
 
     Object.assign(transaction, transactionFields(input));
@@ -379,15 +390,11 @@ export const demoApi = {
 
     if (
       data.categories.some(
-        (category) =>
-          category.name.toLowerCase() === cleanName.toLowerCase(),
+        (category) => category.name.toLowerCase() === cleanName.toLowerCase(),
       )
     ) {
       return Promise.reject(
-        new ApiError(
-          409,
-          `You already have a category named "${cleanName}"`,
-        ),
+        new ApiError(409, `You already have a category named "${cleanName}"`),
       );
     }
 
@@ -403,19 +410,13 @@ export const demoApi = {
     return delay({ ...category });
   },
 
-  createBudget: ({
-    categoryId,
-    limit,
-    period = currentPeriod(),
-  }) => {
+  createBudget: ({ categoryId, limit, period = currentPeriod() }) => {
     const data = readData();
     const category = categoryFor(data, categoryId);
 
     if (!category || category.type !== "EXPENSE") {
       return Promise.reject(
-        new ApiError(400, "Invalid budget", [
-          "Choose an expense category.",
-        ]),
+        new ApiError(400, "Invalid budget", ["Choose an expense category."]),
       );
     }
 
@@ -430,8 +431,7 @@ export const demoApi = {
     if (
       data.budgets.some(
         (budget) =>
-          budget.categoryId === Number(categoryId) &&
-          budget.period === period,
+          budget.categoryId === Number(categoryId) && budget.period === period,
       )
     ) {
       return Promise.reject(
@@ -457,9 +457,7 @@ export const demoApi = {
 
   updateBudget: (budgetId, limit) => {
     const data = readData();
-    const budget = data.budgets.find(
-      (item) => item.id === Number(budgetId),
-    );
+    const budget = data.budgets.find((item) => item.id === Number(budgetId));
 
     if (!budget) {
       return Promise.reject(new ApiError(404, "Budget not found"));
@@ -502,10 +500,7 @@ export const demoApi = {
       )
     ) {
       return Promise.reject(
-        new ApiError(
-          409,
-          `You already have a category named "${cleanName}"`,
-        ),
+        new ApiError(409, `You already have a category named "${cleanName}"`),
       );
     }
 
@@ -525,9 +520,7 @@ export const demoApi = {
     }
 
     if (
-      data.transactions.some(
-        (transaction) => transaction.categoryId === id,
-      )
+      data.transactions.some((transaction) => transaction.categoryId === id)
     ) {
       return Promise.reject(
         new ApiError(
@@ -538,9 +531,7 @@ export const demoApi = {
     }
 
     data.categories = data.categories.filter((item) => item.id !== id);
-    data.budgets = data.budgets.filter(
-      (budget) => budget.categoryId !== id,
-    );
+    data.budgets = data.budgets.filter((budget) => budget.categoryId !== id);
 
     writeData(data);
 

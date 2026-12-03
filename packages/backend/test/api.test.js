@@ -409,7 +409,11 @@ test('GET /reports/spending-by-category totals this month, largest first', async
 
 test('GET /reports/spending-by-category handles an empty month and a bad period', async () => {
   const report = await getJson('/reports/spending-by-category?period=2001-01');
-  assert.deepEqual(report, { period: '2001-01', totalCents: 0, categories: [] });
+  assert.deepEqual(report, {
+    period: '2001-01',
+    totalCents: 0,
+    categories: [],
+  });
   const res = await authed('/reports/spending-by-category?period=january');
   assert.equal(res.status, 400);
 });

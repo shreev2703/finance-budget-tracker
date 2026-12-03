@@ -84,10 +84,14 @@ export function installFakeBackend({ bank = false } = {}) {
   const routes = {
     "POST /api/auth/login": ({ body }) =>
       body.email === DEMO.email && body.password === db.password && !db.deleted
-        ? json(200, { token: TOKEN, user: { id: 1, email: DEMO.email, name: DEMO.name } })
+        ? json(200, {
+            token: TOKEN,
+            user: { id: 1, email: DEMO.email, name: DEMO.name },
+          })
         : json(401, { error: "Incorrect email or password." }),
 
-    "GET /api/auth/me": () => json(200, { id: 1, email: DEMO.email, name: DEMO.name }),
+    "GET /api/auth/me": () =>
+      json(200, { id: 1, email: DEMO.email, name: DEMO.name }),
 
     // Same rules as authService.changePassword and deleteAccount.
     "PUT /api/auth/password": ({ body }) => {
@@ -139,7 +143,11 @@ export function installFakeBackend({ bank = false } = {}) {
       });
       return json(200, {
         period: db.period,
-        totals: { incomeCents, expenseCents, balanceCents: incomeCents - expenseCents },
+        totals: {
+          incomeCents,
+          expenseCents,
+          balanceCents: incomeCents - expenseCents,
+        },
         budgets,
       });
     },
@@ -147,7 +155,11 @@ export function installFakeBackend({ bank = false } = {}) {
     "GET /api/reports/spending-by-category": () => {
       const categories = db.categories
         .filter((c) => c.type === "EXPENSE")
-        .map((c) => ({ categoryId: c.id, categoryName: c.name, spentCents: spentIn(c.id) }))
+        .map((c) => ({
+          categoryId: c.id,
+          categoryName: c.name,
+          spentCents: spentIn(c.id),
+        }))
         .filter((c) => c.spentCents > 0)
         .sort((a, b) => b.spentCents - a.spentCents);
       const totalCents = categories.reduce((sum, c) => sum + c.spentCents, 0);
@@ -166,7 +178,11 @@ export function installFakeBackend({ bank = false } = {}) {
         200,
         db.categories.map((c) => {
           const budget = db.budgets.find((b) => b.categoryId === c.id);
-          return { ...c, budgetId: budget?.id ?? null, limitCents: budget?.limitCents ?? null };
+          return {
+            ...c,
+            budgetId: budget?.id ?? null,
+            limitCents: budget?.limitCents ?? null,
+          };
         }),
       ),
 
@@ -204,16 +220,30 @@ export function installFakeBackend({ bank = false } = {}) {
 
     // Bank connections (#94): one Safeway purchase arrives the first time the bank is imported.
     "GET /api/plaid/status": () =>
-      bank ? json(200, { enabled: true, connected: Boolean(db.bankConnected) }) : json(200, { enabled: false, connected: false }),
-    "POST /api/plaid/link-token": () => json(200, { linkToken: "link-sandbox-test" }),
+      bank
+        ? json(200, { enabled: true, connected: Boolean(db.bankConnected) })
+        : json(200, { enabled: false, connected: false }),
+    "POST /api/plaid/link-token": () =>
+      json(200, { linkToken: "link-sandbox-test" }),
     "POST /api/plaid/connect": ({ body }) => {
       db.bankConnected = body.publicToken === "public-sandbox-test";
-      return db.bankConnected ? json(200, { connected: true }) : json(502, { error: "We couldn’t reach your bank. Please try again." });
+      return db.bankConnected
+        ? json(200, { connected: true })
+        : json(502, {
+            error: "We couldn’t reach your bank. Please try again.",
+          });
     },
     "POST /api/plaid/sync": () => {
       if (db.bankImported) return json(200, { imported: 0, skipped: 0 });
       db.bankImported = true;
-      db.transactions.push({ id: db.nextId++, categoryId: 3, type: "EXPENSE", amountCents: 4210, date: `${db.period}-02`, note: "Safeway" });
+      db.transactions.push({
+        id: db.nextId++,
+        categoryId: 3,
+        type: "EXPENSE",
+        amountCents: 4210,
+        date: `${db.period}-02`,
+        note: "Safeway",
+      });
       return json(200, { imported: 1, skipped: 0 });
     },
   };
@@ -222,7 +252,8 @@ export function installFakeBackend({ bank = false } = {}) {
     const url = new URL(input, "http://localhost");
     const method = init.method ?? "GET";
     const route = routes[`${method} ${url.pathname}`];
-    if (!route) return json(404, { error: `No route for ${method} ${url.pathname}` });
+    if (!route)
+      return json(404, { error: `No route for ${method} ${url.pathname}` });
     const isPublic = url.pathname.startsWith("/api/auth/login");
     if (!isPublic && init.headers?.Authorization !== `Bearer ${TOKEN}`) {
       return json(401, { error: "Please log in to continue." });

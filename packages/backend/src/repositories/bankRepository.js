@@ -19,7 +19,10 @@ export function createBankRepository(db) {
     },
 
     async saveCursor(userId, cursor) {
-      await db.query('UPDATE bank_connections SET sync_cursor=$1 WHERE user_id=$2', [cursor, userId]);
+      await db.query(
+        'UPDATE bank_connections SET sync_cursor=$1 WHERE user_id=$2',
+        [cursor, userId],
+      );
     },
 
     /** Saves an imported transaction once: a second import of the same bank transaction is skipped. */
@@ -27,7 +30,15 @@ export function createBankRepository(db) {
       const { rowCount } = await db.query(
         `INSERT INTO transactions (user_id, category_id, type, amount_cents, date, note, plaid_transaction_id)
          VALUES ($1, $2, $3, $4, $5, $6, $7) ON CONFLICT (user_id, plaid_transaction_id) DO NOTHING`,
-        [userId, categoryId, tx.type, tx.amountCents, tx.date, tx.note, tx.plaidTransactionId],
+        [
+          userId,
+          categoryId,
+          tx.type,
+          tx.amountCents,
+          tx.date,
+          tx.note,
+          tx.plaidTransactionId,
+        ],
       );
       return rowCount > 0;
     },

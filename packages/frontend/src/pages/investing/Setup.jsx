@@ -14,7 +14,6 @@ export function Setup({ setStep }) {
 
         <label>
           Index fund
-
           <select>
             <option>VTI · Vanguard Total Stock Market ETF</option>
           </select>
@@ -34,15 +33,14 @@ export function Setup({ setStep }) {
 
         <label>
           Funding account
-
           <select>
             <option>Chase College Checking · 4821</option>
           </select>
         </label>
 
         <div className="notice">
-          ◉ &nbsp; You’re in control. You can pause, change, or cancel your
-          plan anytime.
+          ◉ &nbsp; You’re in control. You can pause, change, or cancel your plan
+          anytime.
         </div>
 
         <Button className="right" onClick={() => setStep(1)}>

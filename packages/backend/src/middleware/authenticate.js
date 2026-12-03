@@ -5,7 +5,9 @@ export function authenticate(authService) {
   return async (req, res, next) => {
     const [scheme, token] = (req.headers.authorization ?? '').split(' ');
     const user =
-      scheme === 'Bearer' && token ? await authService.userFromToken(token) : null;
+      scheme === 'Bearer' && token
+        ? await authService.userFromToken(token)
+        : null;
     if (!user) {
       res.set('WWW-Authenticate', 'Bearer');
       throw new HttpError(401, 'Please log in to continue.');
