@@ -50,7 +50,7 @@ To present the app, follow [DEMO.md](DEMO.md).
 
 ## CI and deployment (TE8)
 
-**Live app:** _added after the first deploy_
+**Live app:** https://ledgerlogic-six.vercel.app (deployed by [`deploy.yml`](.github/workflows/deploy.yml) after CI passes on `main`; [deploy history](https://github.com/shreev2703/finance-budget-tracker/actions/workflows/deploy.yml))
 
 **CI:** [`.github/workflows/ci-testing.yml`](.github/workflows/ci-testing.yml) ("CI Testing") runs on every pull request and every push to `main`: `npm ci`, `npm run build`, `npm run lint` (ESLint, oxlint, and `prettier --check .`), then `npm test`. The tests never need Supabase (see [TESTING.md](TESTING.md)). If the Prettier check fails, run `npm run format` and commit.
 
