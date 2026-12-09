@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #f4f2ed; }
+  svg { display: block; font-family: "Segoe UI", Arial, sans-serif; }
+  .tick { font-size: 22px; fill: #5a5452; }
+  .axis { font-size: 26px; fill: #2e2a29; }
+  .val { font-size: 26px; font-weight: 600; }
+  .leg { font-size: 26px; fill: #2e2a29; }
+</style>
+</head>
+<body>
+<svg id="chart" width="1600" height="820" viewBox="0 0 1600 820" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+  const data = [
+    { label: 'Sprint 1', dates: 'Sep 14–18', est: 15, act: 15 },
+    { label: 'Sprint 2', dates: 'Sep 21–Oct 16', est: 58, act: 58 },
+    { label: 'Sprint 3', dates: 'Oct 19–30', est: 31.5, act: 34.5 },
+    { label: 'Sprint 4', dates: 'Nov 2–15', est: 36, act: 35 },
+    { label: 'Sprint 5', dates: 'Nov 16–Dec 3', est: 44.5, act: 43 },
+  ];
+  const EST = '#463c3c', ACT = '#f06a55';
+  const W = 1600, H = 820, L = 110, R = 40, T = 90, B = 110, yMax = 70;
+  const y = (v) => T + (1 - v / yMax) * (H - T - B);
+  const slot = (W - L - R) / data.length, bw = 92, gap = 6;
+  let svg = '';
+  for (let v = 0; v <= yMax; v += 10) {
+    svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#dcd8d0" stroke-width="1.5"/>`;
+    svg += `<text x="${L - 14}" y="${y(v) + 8}" text-anchor="end" class="tick">${v}</text>`;
+  }
+  svg += `<text x="34" y="${T + (H - T - B) / 2}" class="axis" transform="rotate(-90 34 ${T + (H - T - B) / 2})" text-anchor="middle">Hours</text>`;
+  data.forEach((d, i) => {
+    const cx = L + slot * i + slot / 2;
+    const xe = cx - bw - gap / 2, xa = cx + gap / 2;
+    svg += `<rect x="${xe}" y="${y(d.est)}" width="${bw}" height="${y(0) - y(d.est)}" rx="4" fill="${EST}"/>`;
+    svg += `<rect x="${xa}" y="${y(d.act)}" width="${bw}" height="${y(0) - y(d.act)}" rx="4" fill="${ACT}"/>`;
+    svg += `<text x="${xe + bw / 2}" y="${y(d.est) - 12}" text-anchor="middle" class="val" fill="#2e2a29">${d.est}h</text>`;
+    svg += `<text x="${xa + bw / 2}" y="${y(d.act) - 12}" text-anchor="middle" class="val" fill="#c4442f">${d.act}h</text>`;
+    svg += `<text x="${cx}" y="${y(0) + 40}" text-anchor="middle" class="axis">${d.label}</text>`;
+    svg += `<text x="${cx}" y="${y(0) + 74}" text-anchor="middle" class="tick">${d.dates}</text>`;
+  });
+  svg += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="#5a5452" stroke-width="2"/>`;
+  svg += `<rect x="${L + 10}" y="26" width="34" height="24" rx="3" fill="${EST}"/><text x="${L + 56}" y="47" class="leg">Estimated (commitment)</text>`;
+  svg += `<rect x="${L + 410}" y="26" width="34" height="24" rx="3" fill="${ACT}"/><text x="${L + 456}" y="47" class="leg">Actual hours</text>`;
+  document.getElementById('chart').innerHTML = svg;
+</script>
+</body>
+</html>
