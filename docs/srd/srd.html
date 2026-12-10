@@ -33,6 +33,8 @@
 <p><b>PROJECT ASSETS:</b></p>
 <ul>
   <li><b>GITHUB:</b> https://github.com/shreev2703/finance-budget-tracker</li>
+  <li><b>PROJECT BOARD:</b> https://github.com/users/shreev2703/projects/1 (EVERY TICKET WITH AN OWNER, ESTIMATED AND ACTUAL HOURS, AND A DATED ITERATION)</li>
+  <li><b>DEMO VIDEO:</b> docs/demo/video/ledgerlogic-demo.webm (RECORDED FROM THE END-TO-END TESTS)</li>
   <li><b>DEPLOYMENT:</b> https://ledgerlogic-six.vercel.app (VERCEL: THE WEBSITE AND THE API AS A SERVERLESS FUNCTION, ON THE TEAM'S SUPABASE DATABASE). EVERY PUSH TO MAIN THAT PASSES CI IS DEPLOYED AUTOMATICALLY (.github/workflows/deploy.yml).</li>
 </ul>
 <br>
@@ -75,8 +77,11 @@
   <tr><td>11/16/2026</td><td>SHREEV B.</td><td>TE7 UI TESTS (#91): VITEST AND REACT TESTING LIBRARY CLICK THROUGH LOGGING AN EXPENSE (US-01) AND LOGGING IN (US-07); npm test NOW RUNS THE BACKEND AND FRONTEND TESTS. ROW LEVEL SECURITY ON ALL FOUR TABLES SO SUPABASE'S PUBLIC DATA API CANNOT READ THEM (#87)</td></tr>
   <tr><td>11/16/2026</td><td>SHREEV B.</td><td>ACCOUNT MANAGEMENT (#95, US-07, FR-07): AN ACCOUNT DIALOG IN THE HEADER SHOWS THE LOGGED-IN USER; CHANGE PASSWORD (PUT /api/auth/password, NEEDS THE CURRENT PASSWORD) AND DELETE ACCOUNT (DELETE /api/auth/me, NEEDS THE PASSWORD AND A CONFIRMATION, AND REMOVES ALL OF THE USER'S DATA); SYSTEM AND UI TESTS</td></tr>
   <tr><td>11/17/2026</td><td>SHREEV B.</td><td>STRETCH GOAL US-10 (#94): CONNECT A BANK THROUGH PLAID (SANDBOX) AND IMPORT ITS TRANSACTIONS. NEW /api/plaid ROUTES, AN ENCRYPTED bank_connections TABLE, A CONNECT BANK PANEL ON THE DASHBOARD, AND SYSTEM, UNIT AND UI TESTS WITH A FAKE PLAID CLIENT. OFF UNTIL PLAID KEYS ARE SET</td></tr>
+  <tr><td>11/18/2026</td><td>SHREEV B.</td><td>PROJECT STATUS REPORT (docs/pm, #103, #104): ACTUAL HOURS PER PERSON PER SPRINT, BURNUP CHART, SCHEDULE FORECAST, AND COST; ADDED A DATED ITERATION FIELD TO THE PROJECT BOARD AND SET IT ON EVERY TICKET</td></tr>
+  <tr><td>12/03/2026</td><td>SHREEV B.</td><td>TE8 CI/CD (#105, #106, PRs #107, #108): CI TESTING WORKFLOW (INSTALL, BUILD, LINT WITH A PRETTIER CHECK, TESTS ON POSTGRES) ON EVERY PULL REQUEST; ALL CODE FORMATTED WITH PRETTIER; AUTOMATIC DEPLOYMENT TO VERCEL AFTER CI PASSES ON MAIN; TRIED SEPARATE DOMAINS FOR THE WEBSITE AND API, THEN REVERTED TO ONE DOMAIN; LIVE URL IN THE README. NEW SECTION 5.6</td></tr>
   <tr><td>12/09/2026</td><td>SHREEV B.</td><td>DEPLOYMENT (#93, TE8): THE LIVE URL https://ledgerlogic-six.vercel.app IN PROJECT ASSETS AND SECTION 5.1; THE APP DEPLOYS TO VERCEL ONLY AFTER CI PASSES ON MAIN (#105, #106)</td></tr>
-  <tr><td>12/09/2026</td><td>SHREEV B.</td><td>FINAL SUBMISSION: PROJECT DESCRIPTION IN 1.1; PLAYWRIGHT END-TO-END TESTS AND A TransactionForm COMPONENT TEST IN SECTION 9; DEMO VIDEO RECORDED FROM THE END-TO-END TESTS; MONOREPO AND ARCHITECTURE PAGE (docs/architecture/monorepo.md)</td></tr>
+  <tr><td>12/09/2026</td><td>SHREEV B.</td><td>FINAL SUBMISSION (#113, PRs #110, #111, #112): ESTIMATED VS. ACTUAL HOURS CHART FOR ALL FIVE SPRINTS; FINAL PRESENTATION SLIDES (docs/final); PROJECT DESCRIPTION IN 1.1; PLAYWRIGHT END-TO-END TESTS AND A TransactionForm COMPONENT TEST IN SECTION 9; DEMO VIDEO RECORDED FROM THE END-TO-END TESTS; MONOREPO AND ARCHITECTURE PAGE (docs/architecture/monorepo.md)</td></tr>
+  <tr><td>12/09/2026</td><td>SHREEV B.</td><td>FINAL SRD ALIGNMENT WITH THE COMMIT HISTORY AND PROJECT BOARD: TRACEABILITY LINE NUMBERS RE-CHECKED AFTER THE PRETTIER REFORMAT; SPRINT SUMMARY (SECTION 10.1) MATCHING THE BOARD; PROJECT BOARD AND DEMO VIDEO IN PROJECT ASSETS. THIS FILE (docs/srd in the repository) IS THE MAINTAINED SRD; THE GOOGLE DOCS COPY IS THE TE2 DRAFT FROM 09/25/2026</td></tr>
 </table>
 <hr>
 
@@ -87,49 +92,49 @@
 <hr>
 <p><b><u>TABLE OF CONTENTS</u></b></p>
 <ol>
-  <li><b><u>INTRODUCTION ...................................................................................... 11</u></b>
+  <li><b><u>INTRODUCTION ...................................................................................... 13</u></b>
     <ul style="list-style-type: circle;">
       <li><b><u>1.1 PROJECT PURPOSE</u></b></li>
       <li><b><u>1.2 INTENDED AUDIENCE</u></b></li>
       <li><b><u>1.3 PROJECT SCOPE</u></b></li>
     </ul></li>
-  <li><b><u>USER STORIES ..................................................................................... 12</u></b>
+  <li><b><u>USER STORIES ..................................................................................... 14</u></b>
     <ul style="list-style-type: circle;">
       <li><b><u>2.1 USER FEATURES (THE "SHALL" STATEMENTS)</u></b></li>
       <li><b><u>2.2 ADMIN FEATURES</u></b></li>
     </ul></li>
-  <li><b><u>FUNCTIONAL REQUIREMENTS....................................................... 14</u></b></li>
-  <li><b><u>NON-FUNCTIONAL REQUIREMENTS ............................................ 14</u></b>
+  <li><b><u>FUNCTIONAL REQUIREMENTS....................................................... 16</u></b></li>
+  <li><b><u>NON-FUNCTIONAL REQUIREMENTS ............................................ 16</u></b>
     <ul style="list-style-type: circle;">
       <li><b><u>4.1 DATA INTEGRITY &amp; SECURITY</u></b></li>
       <li><b><u>4.2 PERFORMANCE &amp; USABILITY</u></b></li>
     </ul></li>
-  <li><b><u>SYSTEM ARCHITECTURE ................................................................ 16</u></b>
+  <li><b><u>SYSTEM ARCHITECTURE ................................................................ 18</u></b>
     <ul style="list-style-type: circle;">
       <li><b><u>5.1 REST API ENDPOINTS</u></b></li>
       <li><b><u>5.2 DATABASE SCHEMA (SUPABASE POSTGRESQL)</u></b></li>
       <li><b><u>5.3 UML CLASS DIAGRAM</u></b></li>
       <li><b><u>5.4 ARCHITECTURE &amp; DESIGN PATTERNS</u></b></li>
       <li><b><u>5.5 ACCESS CONTROL</u></b></li>
+      <li><b><u>5.6 CI/CD AND DEPLOYMENT (TE8)</u></b></li>
     </ul></li>
-  <li><b><u>USER INTERFACE (UI) ...................................................................... 24</u></b>
+  <li><b><u>USER INTERFACE (UI) ...................................................................... 27</u></b>
     <ul style="list-style-type: circle;">
       <li><b><u>6.1 WIREFRAMES / MOCKUPS</u></b></li>
     </ul></li>
-  <li><b><u>DATA REQUIREMENTS ..................................................................... 25</u></b>
+  <li><b><u>DATA REQUIREMENTS ..................................................................... 28</u></b>
     <ul style="list-style-type: circle;">
       <li><b><u>7.1 LIST OF PERSISTENT DATA</u></b></li>
     </ul></li>
-  <li><b><u>TRACEABILITY MATRIX ................................................................. 26</u></b></li>
-  <li><b><u>TESTING ............................................................................................ 29</u></b>
+  <li><b><u>TRACEABILITY MATRIX ................................................................. 28</u></b></li>
+  <li><b><u>TESTING ............................................................................................ 31</u></b>
     <ul style="list-style-type: circle;">
       <li><b><u>9.1 TEST LEVELS AND TOOLS</u></b></li>
       <li><b><u>9.2 TEST-DRIVEN DEVELOPMENT</u></b></li>
     </ul></li>
-  <li><b><u>APPENDICES ....................................................................................... 31</u></b></li>
-  <li><b><u>AI USAGE &amp; DISCLOSURE (MANDATORY) ..................................... 32</u></b></li>
+  <li><b><u>APPENDICES ....................................................................................... 34</u></b></li>
+  <li><b><u>AI USAGE &amp; DISCLOSURE (MANDATORY) ..................................... 37</u></b></li>
 </ol>
-<hr>
 
 <p class="pb"><b>1. <u>INTRODUCTION</u></b></p>
 <p><b><u>1.1 PROJECT PURPOSE</u></b></p>
@@ -260,7 +265,7 @@
 <p style="text-align:center;"><img src="https://raw.githubusercontent.com/shreev2703/finance-budget-tracker/main/docs/diagram-sources/te3/class-diagram.png" alt="UML class diagram" width="600"></p>
 <p><b><u>5.4 ARCHITECTURE &amp; DESIGN PATTERNS</u></b></p>
 <ul>
-  <li><b><u>ARCHITECTURE:</u></b><u> LAYERED ARCHITECTURE INSIDE A CLIENT-SERVER SYSTEM: REACT CLIENT → EXPRESS MIDDLEWARE → ROUTES → SERVICES → REPOSITORIES → DATABASE. EXTERNAL SYSTEMS: SUPABASE, WHICH HOSTS THE POSTGRESQL DATABASE AND IS REACHED ONLY BY THE BACKEND'S REPOSITORIES; AND, WHEN ITS KEYS ARE SET, PLAID (US-10), REACHED ONLY THROUGH src/plaid/client.js, PLUS PLAID LINK IN THE BROWSER FOR THE BANK SIGN-IN. LOGIN DOES NOT USE SUPABASE AUTH (SEE DESIGN DECISIONS).</u></li>
+  <li><b><u>ARCHITECTURE:</u></b><u> LAYERED ARCHITECTURE INSIDE A CLIENT-SERVER SYSTEM: REACT CLIENT → EXPRESS MIDDLEWARE → ROUTES → SERVICES → REPOSITORIES → DATABASE. EXTERNAL SYSTEMS: SUPABASE, WHICH HOSTS THE POSTGRESQL DATABASE AND IS REACHED ONLY BY THE BACKEND'S REPOSITORIES; AND, WHEN ITS KEYS ARE SET, PLAID (US-10), REACHED ONLY THROUGH src/plaid/client.js, PLUS PLAID LINK IN THE BROWSER FOR THE BANK SIGN-IN. HOSTING AND AUTOMATION: VERCEL SERVES THE WEBSITE AND RUNS THE API AS A SERVERLESS FUNCTION, AND GITHUB ACTIONS RUNS CI AND THE DEPLOYMENT (SECTION 5.6). LOGIN DOES NOT USE SUPABASE AUTH (SEE DESIGN DECISIONS).</u></li>
   <li><b><u>DESIGN PATTERN:</u></b><u> CHAIN OF RESPONSIBILITY (GANG OF FOUR), IMPLEMENTED AS THE EXPRESS MIDDLEWARE CHAIN.</u></li>
   <li><b><u>DESIGN DECISIONS:</u></b><u> SERVICE AND REPOSITORY LAYERS; MONEY STORED AS INTEGER CENTS; BCRYPT LOGIN BUILT AFTER THE CORE BUDGETING FLOW; SHARED REACT STATE IN THE TOP-LEVEL COMPONENT. DATABASE: THE TE4 DECISION WAS SQLITE FOR DEVELOPMENT. ON 11/13/2026 IT CHANGED TO SUPABASE POSTGRESQL, BECAUSE EACH TEAMMATE HAD A SEPARATE LOCAL SQLITE FILE AND A DEPLOYED SERVER NEEDS ONE SHARED, PERSISTENT DATABASE. THANKS TO THE REPOSITORY LAYER, ONLY THE SQL IN src/repositories/ AND src/db/ HAD TO BE REWRITTEN. AUTHENTICATION: THE TE6 BCRYPT AND JWT LOGIN WAS KEPT INSTEAD OF MOVING TO SUPABASE AUTH, SO THE ACCESS CONTROL DESIGN IN SECTION 5.5 IS UNCHANGED AND SUPABASE IS USED ONLY AS THE DATABASE.</u></li>
   <li><b><u>FRONTEND ARCHITECTURE (COMPONENT TREE AND STATE):</u></b><u> docs/architecture/frontend.md</u></li>
@@ -287,6 +292,14 @@
 </ul>
 <p style="text-align:center;"><img src="https://raw.githubusercontent.com/shreev2703/finance-budget-tracker/main/docs/architecture/sequence-protected-call.png" alt="Protected API call sequence diagram" width="560"></p>
 
+<p><b><u>5.6 CI/CD AND DEPLOYMENT (TE8)</u></b></p>
+<ul>
+  <li><b><u>CONTINUOUS INTEGRATION:</u></b><u> .github/workflows/ci-testing.yml ("CI TESTING") RUNS ON EVERY PULL REQUEST AND EVERY PUSH TO MAIN: npm ci, THE FRONTEND BUILD, LINT (ESLINT, OXLINT, AND A PRETTIER FORMAT CHECK), THE BACKEND TESTS ON A REAL POSTGRESQL 16 SERVER, EVERY TEST ON IN-MEMORY PGLITE, AND THE PLAYWRIGHT END-TO-END TESTS IN CHROMIUM. A PULL REQUEST IS MERGED ONLY WHEN CI PASSES.</u></li>
+  <li><b><u>CONTINUOUS DEPLOYMENT:</u></b><u> .github/workflows/deploy.yml RUNS ONLY AFTER CI TESTING PASSES ON A PUSH TO MAIN. IT BUILDS AND DEPLOYS THAT EXACT COMMIT TO VERCEL (vercel pull, vercel build, vercel deploy --prebuilt --prod), THEN CHECKS https://ledgerlogic-six.vercel.app/api/health. VERCEL'S OWN GIT DEPLOYS ARE OFF (vercel.json), SO ONLY COMMITS THAT PASS CI GO LIVE.</u></li>
+  <li><b><u>HOSTING:</u></b><u> ONE DOMAIN. THE WEBSITE IS THE STATIC BUILD OF packages/frontend, AND EVERY /api/* REQUEST GOES TO ONE SERVERLESS FUNCTION (api/index.mjs) THAT RUNS THE SAME EXPRESS APP AS LOCAL DEVELOPMENT (createAppFromEnv), SO NO CORS OR API-URL SETTINGS ARE NEEDED. A SEPARATE-DOMAIN SETUP WAS TRIED ON 12/02/2026 AND REVERTED FOR THAT REASON.</u></li>
+  <li><b><u>SECRETS:</u></b><u> DATABASE_URL (THE SUPABASE TRANSACTION POOLER), TOKEN_SECRET, DB_POOL_MAX, AND THE OPTIONAL PLAID KEYS LIVE ONLY IN VERCEL'S ENVIRONMENT VARIABLES; VERCEL_TOKEN, VERCEL_ORG_ID, AND VERCEL_PROJECT_ID ARE GITHUB REPOSITORY SECRETS. NONE ARE IN THE REPOSITORY.</u></li>
+</ul>
+
 <p><b>6. <u>USER INTERFACE (UI)</u></b></p>
 <p><b><u>6.1 WIREFRAMES / MOCKUPS</u></b></p>
 <ul>
@@ -310,25 +323,25 @@
 </ul>
 
 <p><b>8. <u>TRACEABILITY MATRIX</u></b></p>
-<p><i>LINE NUMBERS RE-CHECKED AGAINST THE CODE ON 11/16/2026, AFTER THE SUPABASE SWITCH. THE TESTS FOR EACH STORY ARE LISTED IN SECTION 9.</i></p>
+<p><i>LINE NUMBERS RE-CHECKED AGAINST THE CODE ON MAIN ON 12/09/2026, AFTER THE PRETTIER REFORMAT (TE8). THE TESTS FOR EACH STORY ARE LISTED IN SECTION 9.</i></p>
 <table>
   <tr><td style="width:12%">ID</td><td style="width:40%">REQUIREMENT</td><td>LINE OF CODE</td></tr>
-  <tr><td>US-01</td><td>Log a new expense with an amount, date, category, and description.</td><td>backend/src/routes/api.js:61 (POST /transactions); backend/src/services/transactionService.js:53 (create); backend/src/domain/transaction.js:60 (validateTransaction), :27 (isCalendarDate); frontend/src/components/TransactionForm.jsx:12 (Add Transaction form)</td></tr>
+  <tr><td>US-01</td><td>Log a new expense with an amount, date, category, and description.</td><td>backend/src/routes/api.js:71 (POST /transactions); backend/src/services/transactionService.js:61 (create); backend/src/domain/transaction.js:60 (validateTransaction), :27 (isCalendarDate); frontend/src/components/TransactionForm.jsx:12 (Add Transaction form)</td></tr>
   <tr><td>US-02</td><td>Record paychecks and income sources.</td><td>backend/src/domain/transaction.js:20 (typeError: INCOME / EXPENSE); backend/src/routes/api.js:35 (GET /categories, including income sources); frontend/src/components/TransactionForm.jsx:70 (income / expense toggle)</td></tr>
-  <tr><td>US-03</td><td>Edit or delete a past transaction.</td><td>backend/src/routes/api.js:65 (PUT /transactions/:id), :69 (DELETE /transactions/:id), :29 (ids that cannot exist return 404); backend/src/services/transactionService.js:57 (update), :67 (remove); backend/src/repositories/transactionRepository.js:14 (update), :20 (remove); frontend/src/components/TransactionList.jsx:12; frontend/src/components/TransactionRow.jsx:8 (Edit / Delete buttons); frontend/src/components/TransactionForm.jsx:12 (edit mode)</td></tr>
-  <tr><td>US-04</td><td>Dashboard with total income, total expenses, and remaining balance.</td><td>backend/src/routes/api.js:74 (GET /budgets/summary); backend/src/services/budgetService.js:18 (summary); backend/src/repositories/transactionRepository.js:21 (totalsForPeriod); frontend/src/pages/Dashboard.jsx:13</td></tr>
-  <tr><td>US-05</td><td>Chart of spending by category.</td><td>backend/src/routes/api.js:78 (GET /reports/spending-by-category); backend/src/services/budgetService.js:48; backend/src/repositories/transactionRepository.js:29 (spendingByCategory); frontend/src/components/SpendingChart.jsx:4; frontend/src/pages/Dashboard.jsx:93; frontend/src/api.js:78</td></tr>
-  <tr><td>US-06</td><td>Filter transaction history by category and date range.</td><td>backend/src/routes/api.js:52 (GET /transactions filters); backend/src/services/transactionService.js:21 (cleanFilters); backend/src/repositories/transactionRepository.js:5 (listForUser); frontend/src/pages/Transactions.jsx:75 (filter controls)</td></tr>
-  <tr><td>US-07</td><td>Create an account and log in with an email and password.</td><td>backend/src/routes/auth.js:7 (POST /auth/register), :11 (POST /auth/login); backend/src/services/authService.js:36 (register), :63 (login), :78 (changePassword), :96 (deleteAccount), :107 (userFromToken); backend/src/routes/auth.js:19 (PUT /auth/password, DELETE /auth/me); backend/src/middleware/authenticate.js:4; backend/src/app.js:47 (protects every data route); backend/src/repositories/userRepository.js:1; backend/src/db/schema.sql:2 (users table); frontend/src/pages/Login.jsx:7; frontend/src/token.js:14 (setToken); frontend/src/api.js:25 (Bearer header), :34 (401 handling); frontend/src/components/AccountSettings.jsx:9 (change password, delete account)</td></tr>
-  <tr><td>US-08</td><td>Set a monthly spending limit for individual categories.</td><td>backend/src/routes/api.js:82 (POST /budgets), :87 (PUT /budgets/:id), :39 (POST /categories); backend/src/services/budgetService.js:62; backend/src/services/categoryService.js:24; backend/src/domain/budget.js:26 (limitError); frontend/src/pages/CreateCategory.jsx:5; frontend/src/components/EditCategory.jsx:3; frontend/src/components/CategoryForm.jsx:13; frontend/src/pages/Dashboard.jsx:57 (categories with no limit yet)</td></tr>
-  <tr><td>US-09</td><td>Visual warning when spending exceeds 80% of a category's limit.</td><td>backend/src/domain/budget.js:2 (WARNING_THRESHOLD = 0.8); backend/src/domain/budget.js:16 (budgetStatus); frontend/src/pages/Dashboard.jsx:136 ("Near limit" / "Over budget" card)</td></tr>
-  <tr><td>US-10</td><td>Connect a bank and import purchases (stretch).</td><td>backend/src/routes/plaid.js:16 (GET /plaid/status), :24 (link-token), :28 (connect), :32 (sync); backend/src/services/plaidService.js:12 (createTokenBox, AES-256-GCM), :69 (connect), :84 (sync); backend/src/domain/bankImport.js:33 (toLedgerTransaction); backend/src/plaid/client.js:8; backend/src/db/schema.sql:41 (bank_connections); frontend/src/components/BankConnect.jsx:29; frontend/src/pages/Dashboard.jsx:94</td></tr>
+  <tr><td>US-03</td><td>Edit or delete a past transaction.</td><td>backend/src/routes/api.js:75 (PUT /transactions/:id), :81 (DELETE /transactions/:id), :29 (ids that cannot exist return 404); backend/src/services/transactionService.js:68 (update), :78 (remove); backend/src/repositories/transactionRepository.js:23 (update), :35 (remove); frontend/src/components/TransactionList.jsx:12; frontend/src/components/TransactionRow.jsx:8 (Edit / Delete buttons); frontend/src/components/TransactionForm.jsx:12 (edit mode)</td></tr>
+  <tr><td>US-04</td><td>Dashboard with total income, total expenses, and remaining balance.</td><td>backend/src/routes/api.js:86 (GET /budgets/summary); backend/src/services/budgetService.js:18 (summary); backend/src/repositories/transactionRepository.js:42 (totalsForPeriod); frontend/src/pages/Dashboard.jsx:14</td></tr>
+  <tr><td>US-05</td><td>Chart of spending by category.</td><td>backend/src/routes/api.js:90 (GET /reports/spending-by-category); backend/src/services/budgetService.js:50; backend/src/repositories/transactionRepository.js:56 (spendingByCategory); frontend/src/components/SpendingChart.jsx:4; frontend/src/pages/Dashboard.jsx:98; frontend/src/api.js:102</td></tr>
+  <tr><td>US-06</td><td>Filter transaction history by category and date range.</td><td>backend/src/routes/api.js:56 (GET /transactions filters); backend/src/services/transactionService.js:23 (cleanFilters); backend/src/repositories/transactionRepository.js:5 (listForUser); frontend/src/pages/Transactions.jsx:75 (filter controls)</td></tr>
+  <tr><td>US-07</td><td>Create an account and log in with an email and password.</td><td>backend/src/routes/auth.js:7 (POST /auth/register), :11 (POST /auth/login), :19 (PUT /auth/password, DELETE /auth/me); backend/src/services/authService.js:36 (register), :63 (login), :78 (changePassword), :99 (deleteAccount), :110 (userFromToken); backend/src/middleware/authenticate.js:4; backend/src/app.js:47 (protects every data route); backend/src/repositories/userRepository.js:1; backend/src/db/schema.sql:2 (users table); frontend/src/pages/Login.jsx:7; frontend/src/token.js:14 (setToken); frontend/src/api.js:25 (Bearer header), :34 (401 handling); frontend/src/components/AccountSettings.jsx:9 (change password, delete account)</td></tr>
+  <tr><td>US-08</td><td>Set a monthly spending limit for individual categories.</td><td>backend/src/routes/api.js:96 (POST /budgets), :101 (PUT /budgets/:id), :39 (POST /categories); backend/src/services/budgetService.js:64; backend/src/services/categoryService.js:24; backend/src/domain/budget.js:26 (limitError); frontend/src/pages/CreateCategory.jsx:5; frontend/src/components/EditCategory.jsx:3; frontend/src/components/CategoryForm.jsx:13; frontend/src/pages/Dashboard.jsx:59 (categories with no limit yet)</td></tr>
+  <tr><td>US-09</td><td>Visual warning when spending exceeds 80% of a category's limit.</td><td>backend/src/domain/budget.js:2 (WARNING_THRESHOLD = 0.8); backend/src/domain/budget.js:16 (budgetStatus); frontend/src/pages/Dashboard.jsx:151 ("Near limit" / "Over budget" label)</td></tr>
+  <tr><td>US-10</td><td>Connect a bank and import purchases (stretch).</td><td>backend/src/routes/plaid.js:17 (GET /plaid/status), :25 (link-token), :29 (connect), :33 (sync); backend/src/services/plaidService.js:17 (createTokenBox, AES-256-GCM), :91 (connect), :110 (sync); backend/src/domain/bankImport.js:33 (toLedgerTransaction); backend/src/plaid/client.js:8; backend/src/db/schema.sql:41 (bank_connections); frontend/src/components/BankConnect.jsx:29; frontend/src/pages/Dashboard.jsx:96</td></tr>
 </table>
 
 <p><b>9. <u>TESTING</u></b></p>
 <p><b><u>9.1 TEST LEVELS AND TOOLS</u></b></p>
 <ul>
-  <li><b><u>HOW TO RUN:</u></b><u> npm install, THEN npm test FROM THE REPO ROOT, WHICH RUNS THE BACKEND TESTS AND THEN THE FRONTEND UI TESTS. NO DATABASE SETUP IS NEEDED, AND THE TESTS NEVER CONNECT TO SUPABASE. CI RUNS LINT, THE TESTS, AND THE FRONTEND BUILD ON EVERY PULL REQUEST. FULL DETAILS: TESTING.md.</u></li>
+  <li><b><u>HOW TO RUN:</u></b><u> npm install, THEN npm test FROM THE REPO ROOT, WHICH RUNS THE BACKEND TESTS AND THEN THE FRONTEND TESTS; npm run test:e2e RUNS THE END-TO-END TESTS. AS OF 12/09/2026: 27 UNIT, 55 SYSTEM, 15 UI AND COMPONENT, AND 2 END-TO-END TESTS, ALL PASSING IN CI. NO DATABASE SETUP IS NEEDED, AND THE TESTS NEVER CONNECT TO SUPABASE. CI RUNS LINT, THE TESTS, AND THE FRONTEND BUILD ON EVERY PULL REQUEST. FULL DETAILS: TESTING.md.</u></li>
   <li><b><u>TEST DATABASE:</u></b><u> EACH TEST FILE GETS ITS OWN FRESH, SEEDED POSTGRESQL DATABASE: IN-MEMORY PGLITE (REAL POSTGRES COMPILED TO WEBASSEMBLY) BY DEFAULT, OR A TEMPORARY SCHEMA ON THE SERVER IN TEST_DATABASE_URL. CI RUNS THE TESTS BOTH WAYS, ONE OF THEM ON A REAL POSTGRESQL 16 SERVER.</u></li>
 </ul>
 <table>
@@ -353,6 +366,9 @@
   <li><b><u>TE4 DOCUMENT (ARCHITECTURE, HIGH-LEVEL DESIGN, DESIGN PATTERN, DECISIONS):</u></b><u> docs/te4/TE4-Design-and-Architectural-Patterns.pdf</u></li>
   <li><b><u>TE5 REFACTORING TICKETS:</u></b><u> GITHUB ISSUES #50–#55 (LABEL "refactor"); ALL SIX ARE NOW IMPLEMENTED</u></li>
   <li><b><u>TE6 ACCESS CONTROL:</u></b><u> SEQUENCE DIAGRAMS IN SECTION 5.5 AND ON THE README; SOURCES IN docs/architecture/</u></li>
+  <li><b><u>TE8 CI/CD:</u></b><u> SECTION 5.6; .github/workflows/ci-testing.yml AND deploy.yml; README "CI AND DEPLOYMENT"</u></li>
+  <li><b><u>PROJECT STATUS REPORT (HOURS, BURNUP, SCHEDULE, COST):</u></b><u> docs/pm/status-report.pdf</u></li>
+  <li><b><u>FINAL PRESENTATION AND DEMO VIDEO:</u></b><u> docs/final/LedgerLogic-Final-Presentation.pdf; docs/demo/video/ledgerlogic-demo.webm</u></li>
   <li><b><u>TE7 AUTOMATED TESTING:</u></b><u> TESTING.md; TESTS IN packages/backend/test/ AND packages/frontend/src/test/; SECTION 9</u></li>
   <li><b><u>FINAL SPRINT TICKETS:</u></b><u> GITHUB ISSUES #86–#98 (MILESTONE "FINAL SPRINT (NOV 16–20)")</u></li>
   <li><b><u>DEMO SCRIPT AND BACKUP SCREENSHOTS:</u></b><u> DEMO.md, docs/demo/</u></li>
@@ -361,6 +377,20 @@
   <li><b><u>HOW TO RUN THE APP AND API REFERENCE:</u></b><u> README.md</u></li>
 </ul>
 
+<p><b><u>10.1 SPRINT SUMMARY AND PROJECT BOARD</u></b></p>
+<ul>
+  <li><u>FROM THE PROJECT BOARD (https://github.com/users/shreev2703/projects/1) ON 12/09/2026: ALL 78 TICKETS ARE CLOSED, EACH WITH AN OWNER, ESTIMATED HOURS, ACTUAL HOURS, AND A DATED ITERATION. THE BOARD'S ITERATIONS GROUP INTO THE COURSE'S FIVE SPRINTS AS SHOWN.</u></li>
+</ul>
+<table>
+  <tr><td style="width:14%">SPRINT</td><td style="width:24%">DATES</td><td style="width:12%">TICKETS</td><td style="width:13%">ESTIMATED</td><td style="width:13%">ACTUAL</td><td>MAIN WORK</td></tr>
+  <tr><td>1</td><td>SEP 14–18</td><td class="c">9</td><td class="c">15 H</td><td class="c">15 H</td><td>TE1: REPOSITORY, MONOREPO, LINTING, PROJECT BOARD</td></tr>
+  <tr><td>2</td><td>SEP 21–OCT 16</td><td class="c">22</td><td class="c">58 H</td><td class="c">58 H</td><td>TE2–TE4: VISION AND USER STORIES, SCHEMA AND FIRST API, UML, MOCKUPS AND PROTOTYPE, ARCHITECTURE</td></tr>
+  <tr><td>3</td><td>OCT 19–30</td><td class="c">13</td><td class="c">31.5 H</td><td class="c">34.5 H</td><td>FRONTEND CONNECTED TO THE API, TRANSACTION AND CATEGORY FORMS, BUDGETS, TE5 REFACTORING, EDIT AND DELETE (US-03)</td></tr>
+  <tr><td>4</td><td>NOV 2–15</td><td class="c">16</td><td class="c">36 H</td><td class="c">35 H</td><td>TE6 LOGIN AND ACCESS CONTROL, CHART (US-05), FILTERS (US-06), CI, SUPABASE SWITCH</td></tr>
+  <tr><td>5</td><td>NOV 16–DEC 9</td><td class="c">18</td><td class="c">49.5 H</td><td class="c">48 H</td><td>TE7 TESTING, ACCOUNT SETTINGS, PLAID BANK IMPORT (US-10), TE8 CI/CD AND DEPLOYMENT, FINAL SUBMISSION</td></tr>
+  <tr><td>TOTAL</td><td>SEP 14–DEC 9</td><td class="c">78</td><td class="c">190 H</td><td class="c">190.5 H</td><td>SPRINT 3 RAN 3 H OVER (ONE UI TICKET TOOK 5 H INSTEAD OF 2); LATER SPRINTS LANDED WITHIN 1.5 H OF THE ESTIMATE</td></tr>
+</table>
+
 <p><b>11. <u>AI USAGE &amp; DISCLOSURE (MANDATORY)</u></b></p>
 <ul>
   <li><b><u>MODEL(S) USED:</u></b><u> CLAUDE OPUS 5.5 (ANTHROPIC); GEMINI (GOOGLE)</u></li>
@@ -368,6 +398,7 @@
   <li><b><u>TE3–TE4 (SHREEV B.):</u></b><u> CLAUDE (ANTHROPIC), USED THROUGH CLAUDE CODE, HELPED WRITE THE BACKEND AND ITS TESTS, GENERATE THE UML AND ARCHITECTURE DIAGRAMS, DRAFT THE TE3/TE4 DESIGN DOCUMENT, AND ORGANIZE THIS SRD UPDATE. THE TEAM REVIEWED, RAN, AND TESTED THE CODE AND CHECKED THE DOCUMENTS.</u></li>
   <li><b><u>TE5–TE6 (SHREEV B.):</u></b><u> CLAUDE (ANTHROPIC), USED THROUGH CLAUDE CODE, HELPED WRITE THE REFACTORING, THE ACCESS CONTROL CODE AND ITS TESTS, THE SEQUENCE DIAGRAMS, AND UPDATES TO THIS DOCUMENT.</u></li>
   <li><b><u>FINAL SPRINT (SHREEV B.):</u></b><u> CLAUDE (ANTHROPIC), USED THROUGH CLAUDE CODE, HELPED PLAN THE FINAL SPRINT TICKETS, MOVE THE TESTS TO A POSTGRESQL TEST DATABASE, WRITE THE TDD, UNIT, AND UI TESTS AND TESTING.md, ADD ROW LEVEL SECURITY, BUILD THE PLAID BANK CONNECTION, UPDATE DEMO.md, AND MAKE THIS FINAL SRD UPDATE. SHREEV B. REVIEWED THE CHANGES AND RAN THE TESTS LOCALLY AND IN CI.</u></li>
+  <li><b><u>TE8 AND FINAL SUBMISSION (SHREEV B.):</u></b><u> CLAUDE (ANTHROPIC), USED THROUGH CLAUDE CODE, HELPED SET UP THE CI AND VERCEL DEPLOYMENT WORKFLOWS, WRITE THE PLAYWRIGHT END-TO-END AND COMPONENT TESTS, RECORD THE DEMO VIDEO FROM THE TESTS, AND UPDATE THE README, DOCS, AND THIS SRD. SHREEV B. REVIEWED EVERY CHANGE, AND CI CHECKED EACH ONE BEFORE IT WAS MERGED.</u></li>
 </ul>
 
 </body>

@@ -7,13 +7,13 @@ LedgerLogic is a web app that helps college students stay on top of a monthly al
 **Live app:** https://ledgerlogic-six.vercel.app · demo login `demo@ledgerlogic.app` / `demo-password`, or click **Create one** to make your own account.
 **Demo video:** [docs/demo/video/ledgerlogic-demo.webm](docs/demo/video/ledgerlogic-demo.webm) · **Sprint board:** [Finance Budget Tracker Board](https://github.com/users/shreev2703/projects/1) · **Documentation:** [docs/](docs/README.md)
 
-Project SRD: https://docs.google.com/document/d/1Lc2qm145vXdAHm76jv-lCK-DichXJx5tS8it1oxZaaQ/edit?usp=sharing
+**SRD:** [docs/srd/srd.html](docs/srd/srd.html) ([PDF](docs/srd/LedgerLogic-SRD.pdf)), kept up to date with the commit history and the project board. The [Google Docs copy](https://docs.google.com/document/d/1Lc2qm145vXdAHm76jv-lCK-DichXJx5tS8it1oxZaaQ/edit?usp=sharing) is the original TE2 draft from 2026-09-25.
 
 ## Course documents
 
 | Assignment                                                | Document                                                                                                 |
 | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| TE3: UI prototype and storyboard                          | [docs/diagram-sources/te3/te3-document.html](docs/diagram-sources/te3/te3-document.html) (mockups and storyboard, last updated 2026-10-16); early screen mockups: [budget screen](1e20abde-bbb9-4a96-9aa3-dc2be5458236.png), [profile screen](814d4683-6976-4850-b0b1-7019d1e0e62c.png) (2026-10-02) |
+| TE3: UI prototype and storyboard (HTML mockups; no Figma file)                          | [docs/diagram-sources/te3/te3-document.html](docs/diagram-sources/te3/te3-document.html) (mockups and storyboard, last updated 2026-10-16); early screen mockups: [budget screen](1e20abde-bbb9-4a96-9aa3-dc2be5458236.png), [profile screen](814d4683-6976-4850-b0b1-7019d1e0e62c.png) (2026-10-02); first clickable prototype of the website: PR [#36](https://github.com/shreev2703/finance-budget-tracker/pull/36) (2026-10-16) |
 | TE3: UML class diagram                                    | [docs/te3/TE3-UML-Class-Diagram.pdf](docs/te3/TE3-UML-Class-Diagram.pdf)                                 |
 | TE4: Design and architectural patterns                    | [docs/te4/TE4-Design-and-Architectural-Patterns.pdf](docs/te4/TE4-Design-and-Architectural-Patterns.pdf) |
 | TE5: Clean code and refactoring                           | Issues [#50](https://github.com/shreev2703/finance-budget-tracker/issues/50), [#53](https://github.com/shreev2703/finance-budget-tracker/issues/53), [#54](https://github.com/shreev2703/finance-budget-tracker/issues/54) |
