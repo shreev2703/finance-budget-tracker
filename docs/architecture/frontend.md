@@ -1,5 +1,7 @@
 # Frontend architecture
 
+_Last updated: 2026-11-06_
+
 ![Component tree](frontend-components.png)
 
 Source: [`frontend-components.mmd`](frontend-components.mmd). Solid arrows show which component renders which. Dashed arrows show API calls.

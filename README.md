@@ -2,7 +2,10 @@
 
 [![CI Testing](https://github.com/shreev2703/finance-budget-tracker/actions/workflows/ci-testing.yml/badge.svg)](https://github.com/shreev2703/finance-budget-tracker/actions/workflows/ci-testing.yml)
 
-A budget tracker for college students: log income and expenses, see your balance, and get warned before you blow a category budget.
+LedgerLogic is a web app that helps college students stay on top of a monthly allowance or part-time paycheck. A student logs each purchase or paycheck in seconds, sees this month's income, spending, and remaining balance on one dashboard, and sets a spending limit for each category. When a category passes 80% of its limit, the dashboard warns them before they overspend. Students can filter their history, edit or delete entries, and optionally import purchases from their bank through Plaid. Every account is private: passwords are hashed, every request needs a login token, and each student only ever sees their own data. It is built with React, Express, and Supabase PostgreSQL, tested at every level, and deployed on Vercel by CI.
+
+**Live app:** https://ledgerlogic-six.vercel.app · demo login `demo@ledgerlogic.app` / `demo-password`, or click **Create one** to make your own account.
+**Demo video:** [docs/demo/video/ledgerlogic-demo.webm](docs/demo/video/ledgerlogic-demo.webm) · **Sprint board:** [Finance Budget Tracker Board](https://github.com/users/shreev2703/projects/1) · **Documentation:** [docs/](docs/README.md)
 
 Project SRD: https://docs.google.com/document/d/1Lc2qm145vXdAHm76jv-lCK-DichXJx5tS8it1oxZaaQ/edit?usp=sharing
 
@@ -10,17 +13,36 @@ Project SRD: https://docs.google.com/document/d/1Lc2qm145vXdAHm76jv-lCK-DichXJx5
 
 | Assignment                                                | Document                                                                                                 |
 | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| TE3: UI prototype and storyboard                          | [docs/diagram-sources/te3/te3-document.html](docs/diagram-sources/te3/te3-document.html) (mockups and storyboard, last updated 2026-10-16); early screen mockups: [budget screen](1e20abde-bbb9-4a96-9aa3-dc2be5458236.png), [profile screen](814d4683-6976-4850-b0b1-7019d1e0e62c.png) (2026-10-02) |
 | TE3: UML class diagram                                    | [docs/te3/TE3-UML-Class-Diagram.pdf](docs/te3/TE3-UML-Class-Diagram.pdf)                                 |
 | TE4: Design and architectural patterns                    | [docs/te4/TE4-Design-and-Architectural-Patterns.pdf](docs/te4/TE4-Design-and-Architectural-Patterns.pdf) |
 | TE5: Clean code and refactoring                           | Issues [#50](https://github.com/shreev2703/finance-budget-tracker/issues/50), [#53](https://github.com/shreev2703/finance-budget-tracker/issues/53), [#54](https://github.com/shreev2703/finance-budget-tracker/issues/54) |
 | TE6: Access control                                       | [Sequence diagrams below](#access-control-te6)                                                           |
+| TE7: Testing                                              | [TESTING.md](TESTING.md)                                                                                 |
+| TE8: CI/CD                                                | [CI and deployment](#ci-and-deployment-te8)                                                              |
+| Architecture and monorepo structure                      | [docs/architecture/monorepo.md](docs/architecture/monorepo.md)                                           |
 | Software Requirements Specification (PDF copy of the SRD) | [docs/srd/LedgerLogic-SRD.pdf](docs/srd/LedgerLogic-SRD.pdf)                                             |
 
 Each assignment folder holds one PDF with all of its diagrams. The editable diagram sources (Mermaid + PNG + HTML) are in [docs/diagram-sources/](docs/diagram-sources/).
 
-## Getting started
+## Development environment setup
 
-Requires Node.js 22.13 or newer.
+Everything a new developer needs to get a working copy, in order.
+
+1. **Install the tools:** [Node.js 22.13 or newer](https://nodejs.org) (includes npm), [Git](https://git-scm.com), and an editor. In VS Code, the ESLint and Prettier extensions match the project's lint and format settings. Google Chrome is needed only for the end-to-end tests.
+2. **Clone and install:**
+   ```bash
+   git clone https://github.com/shreev2703/finance-budget-tracker.git
+   cd finance-budget-tracker
+   npm install
+   ```
+   One `npm install` at the root installs both workspaces (`packages/backend` and `packages/frontend`).
+3. **Check it works, with no database or secrets:** `npm test` runs every backend and frontend test on an in-memory Postgres, and `npm run lint` checks style. Both should pass on a fresh clone.
+4. **Connect a database (to run the app):** copy `packages/backend/.env.example` to `packages/backend/.env`, then set `DATABASE_URL` (ask the team for the Supabase connection string, or create your own Supabase project and run `packages/backend/src/db/schema.sql` in its SQL Editor) and `TOKEN_SECRET` (any long random string). `.env` is git-ignored; never commit it.
+5. **Add demo data and run:** `npm run seed`, then `npm run dev`. Open http://localhost:5173 and log in as `demo@ledgerlogic.app` / `demo-password`.
+6. **Before opening a pull request:** `npm test`, `npm run test:e2e` (end-to-end tests in Chrome), and `npm run lint` (`npm run format` fixes formatting). CI runs the same checks on every pull request. Branch and commit conventions are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+### More detail
 
 The backend uses Supabase PostgreSQL. Create a Supabase project, run [`packages/backend/src/db/schema.sql`](packages/backend/src/db/schema.sql) in its SQL Editor, copy `packages/backend/.env.example` to `packages/backend/.env`, and set `DATABASE_URL` to the project's PostgreSQL connection string. Find it under **Project Settings → Database → Connection string**. Use the transaction pooler for hosted deployments. `.env` is git-ignored. If your Supabase project was set up before Nov 16, run the four `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` lines at the end of `schema.sql` in the SQL Editor once. They stop Supabase's public Data API from reading the tables; the backend is not affected.
 
@@ -71,6 +93,8 @@ GitHub repository secrets for the deploy workflow: `VERCEL_TOKEN` (Vercel → Ac
 
 ```
 api/          Vercel serverless function: the whole API (see CI and deployment)
+e2e/          Playwright end-to-end tests and the demo-video recorder
+docs/         architecture, UML, SRD, demo video, PM reports (start at docs/README.md)
 packages/
   backend/    Express REST API + Supabase PostgreSQL
     src/

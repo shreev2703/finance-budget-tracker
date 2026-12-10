@@ -15,7 +15,9 @@
     "seed": "npm run seed -w backend",
     "test": "npm test -w backend && npm test -w frontend",
     "lint": "npm run lint -w backend && npm run lint -w frontend && prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test:e2e": "playwright test",
+    "demo:video": "node e2e/record-demo.mjs"
   },
   "engines": {
     "node": ">=22.13"
@@ -30,6 +32,7 @@
   },
   "homepage": "https://github.com/shreev2703/finance-budget-tracker#readme",
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "concurrently": "^9.0.0",
     "prettier": "^3.9.8"
   }

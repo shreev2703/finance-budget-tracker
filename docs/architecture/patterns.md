@@ -1,5 +1,7 @@
 # Design patterns in LedgerLogic (TE4)
 
+_Last updated: 2026-11-13_
+
 Each pattern below is one we actually use, with the file where it appears. Backend paths are relative to `packages/backend/src/`.
 
 ## 1. Layered architecture (MVC-style)

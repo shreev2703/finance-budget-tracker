@@ -1,5 +1,7 @@
 # LedgerLogic architecture (TE4)
 
+_Last updated: 2026-11-13_
+
 ![Layered architecture](layers.png)
 
 Source: [`layers.mmd`](layers.mmd). Re-render after editing:
