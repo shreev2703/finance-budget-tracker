@@ -17,8 +17,10 @@ No database setup is needed. `npm test` never connects to the team's Supabase pr
 | `npm test -w backend` | Every `packages/backend/test/**/*.test.js` file with Node's built-in test runner |
 | `npm test -w frontend` | Every `packages/frontend/src/**/*.test.{js,jsx}` file with Vitest (jsdom) |
 | `npm run lint` | ESLint (backend) and oxlint (frontend) |
+| `npm run test:e2e` (root) | The Playwright end-to-end tests in `e2e/`, in Chrome, against the real website and API (on an in-memory database) |
+| `npm run demo:video` (root) | The same end-to-end steps, slowed down with captions, saved as the demo video |
 
-CI (`.github/workflows/ci-testing.yml`, "CI Testing") runs `npm ci`, the frontend build, lint (ESLint, oxlint and `prettier --check`), the backend tests on a real Postgres 16 server, then every test the way a laptop runs them (backend on PGlite, plus the UI tests), on every pull request and every push to `main`.
+CI (`.github/workflows/ci-testing.yml`, "CI Testing") runs `npm ci`, the frontend build, lint (ESLint, oxlint and `prettier --check`), the backend tests on a real Postgres 16 server, then every test the way a laptop runs them (backend on PGlite, plus the UI tests), on every pull request and every push to `main`, then installs Chromium and runs the end-to-end tests.
 
 ## Tools
 
@@ -27,6 +29,8 @@ CI (`.github/workflows/ci-testing.yml`, "CI Testing") runs `npm ci`, the fronten
 | Unit | [`node:test`](https://nodejs.org/api/test.html) + `node:assert/strict` | Built into Node 22, so nothing extra to install |
 | System | `node:test` + the real Express app on a random port + `fetch`, against Postgres | Exercises route → middleware → service → repository → database exactly as the website does |
 | UI | Vitest + React Testing Library + `@testing-library/user-event` (jsdom) | Render the whole app and act like a user: labels, buttons, visible text |
+| Component | Vitest + React Testing Library (Vitest’s `describe`/`test`/`expect`/`vi` API is the same as Jest’s) | One React component on its own, driven through its inputs and buttons |
+| End-to-end | [Playwright](https://playwright.dev) (`@playwright/test`), in Chrome | The whole product in a real browser: website, API, and database together |
 | Test database | [PGlite](https://pglite.dev) (default) or any Postgres via `TEST_DATABASE_URL` | Real Postgres behaviour without needing a server |
 
 ## The test database
@@ -106,6 +110,23 @@ These render the whole `<App />` in jsdom and use it the way a student would: ty
 
 `src/test/setup.js` logs out and clears browser storage after each test, so the tests don't depend on each other. They passed three runs in a row with no warnings.
 
+### Component test: one React component on its own
+
+`packages/frontend/src/components/TransactionForm.test.jsx` tests `TransactionForm`, the add/edit transaction form. It has eight pieces of internal state (`useState`), four inputs (amount, category, date, note), and four buttons (Expense, Income, Cancel, and save). `api.js` is mocked, so the test checks only the component:
+1. It starts as an expense, and switching to income swaps the category list and the button label.
+2. It sends exactly what the user typed and tells the page it was saved.
+3. An API error is shown, the form stays open, and the user can try again.
+4. In edit mode it starts filled in and saves to the same transaction.
+5. Cancel closes it without saving.
+
+### End-to-end tests: the whole product in a real browser
+
+`e2e/happy-path.spec.js` runs with Playwright in Chrome. `playwright.config.js` starts the real API on a fresh, seeded in-memory Postgres (`e2e/server.mjs`, never Supabase) and the real website (Vite), then the tests click through the happy path of the main user stories, defined once in `e2e/stories.js`:
+1. **A student logs a grocery purchase (US-01 to US-09):** log in as the demo student; check the dashboard totals; add an $85 Groceries expense; see the totals change and Groceries turn “Near limit”; raise the limit to $300 and see the warning clear; open the history and filter it to Groceries; edit the purchase to $90; delete it; and log out. It restores the demo data at the end, so it can run again.
+2. **A new student signs up (US-07):** create an account, see an empty dashboard, log out, get refused with a wrong password, and log back in.
+
+CI runs them on every pull request with Playwright’s Chromium. `npm run demo:video` runs the same stories in one session, slowed down with on-screen captions, and saves the recording as `docs/demo/video/ledgerlogic-demo.webm`, which is the demo video.
+
 ## TDD: a transaction date must be a real calendar day (#88)
 
 **Requirement (FR-01, US-01):** a transaction's date must be a day that exists. `2026-02-30` and `2026-04-31` must be rejected with a clear 400 error, and Feb 29 is only allowed in leap years.
@@ -156,8 +177,8 @@ Result: 52 / 52 pass.
 
 ## Known limitations and future tests
 
-- **UI tests use a fake API**, not the real backend. The system tests cover the real API, but nothing yet runs the real website against the real API together.
-- **No browser end-to-end tests.** Next step: Playwright running sign-in → add expense → see the 80% warning against `npm run dev`.
+- **UI and component tests use a fake API.** The end-to-end tests cover the real website and API together.
+- **The end-to-end tests cover the happy path**, not every error; error cases are covered by the system and UI tests.
 - **PGlite is a single connection**, so truly concurrent requests are serialized. The CI run on a real Postgres server covers the pooled case.
 - **Time-dependent code** (the current month) uses today's date in system tests, and the unit tests pass fixed dates. A test that runs exactly at midnight on the last day of a month could in theory see two different months.
 - **No load or performance tests.** The SRD's "under 500 ms" target is checked by hand.

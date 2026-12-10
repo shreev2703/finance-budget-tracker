@@ -6,3 +6,5 @@ dist/
 .DS_Store
 .vercel
 .env.local
+e2e/results/
+playwright-report/

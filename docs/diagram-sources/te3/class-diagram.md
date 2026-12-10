@@ -1,5 +1,7 @@
 # LedgerLogic domain model (TE3)
 
+_Last updated: 2026-10-16_
+
 ![LedgerLogic class diagram](class-diagram.png)
 
 Source: [`class-diagram.mmd`](class-diagram.mmd). Re-render the PNG after editing it:
