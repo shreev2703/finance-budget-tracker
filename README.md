@@ -22,6 +22,7 @@ Project SRD: https://docs.google.com/document/d/1Lc2qm145vXdAHm76jv-lCK-DichXJx5
 | TE8: CI/CD                                                | [CI and deployment](#ci-and-deployment-te8)                                                              |
 | Architecture and monorepo structure                      | [docs/architecture/monorepo.md](docs/architecture/monorepo.md)                                           |
 | Software Requirements Specification (PDF copy of the SRD) | [docs/srd/LedgerLogic-SRD.pdf](docs/srd/LedgerLogic-SRD.pdf)                                             |
+| Final presentation slides | [docs/final/LedgerLogic-Final-Presentation.pdf](docs/final/LedgerLogic-Final-Presentation.pdf) |
 
 Each assignment folder holds one PDF with all of its diagrams. The editable diagram sources (Mermaid + PNG + HTML) are in [docs/diagram-sources/](docs/diagram-sources/).
 
