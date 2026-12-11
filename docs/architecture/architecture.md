@@ -1,6 +1,6 @@
 # LedgerLogic architecture (TE4)
 
-_Last updated: 2026-11-13_
+_Last updated: 2026-12-10_
 
 ![Layered architecture](layers.png)
 
