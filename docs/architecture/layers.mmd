@@ -1,22 +1,24 @@
 %%{init: {"flowchart": {"wrappingWidth": 260}}}%%
 flowchart LR
   subgraph Client["React SPA · packages/frontend"]
-    UI["Pages & components<br/>DashboardPage · BudgetSummary<br/>TransactionList · AddTransactionForm"]
+    UI["<b>Pages</b>: Login · Dashboard · Transactions · Funds · CreateCategory<br/><b>Components</b>: TransactionForm · SpendingChart · BankConnect · AccountSettings<br/><i>api.js adds the login token to every request</i>"]
   end
 
   subgraph API["Express API · packages/backend/src"]
     direction TB
-    MW["<b>Middleware chain</b><br/>json → demoUser → router → notFound → errorHandler<br/><i>app.js · middleware/</i>"]
-    R["<b>Routes</b><br/>/api/transactions · /api/budgets/summary · /api/categories<br/><i>routes/api.js</i>"]
+    MW["<b>Middleware chain</b><br/>json → no-store → auth routes → authenticate (JWT) → account · plaid · data routes → notFound → errorHandler<br/><i>app.js · middleware/</i>"]
+    R["<b>Routes</b><br/>/api/auth · /api/transactions · /api/categories · /api/budgets · /api/reports · /api/plaid<br/><i>routes/auth.js · api.js · plaid.js</i>"]
     S["<b>Services</b>: validation + business rules<br/><i>services/</i>"]
-    D["<b>Domain rules</b><br/>remaining · isOverLimit · 80% warning<br/><i>domain/budget.js</i>"]
+    D["<b>Domain rules</b><br/>budget status (80% warning) · transaction validation · bank import<br/><i>domain/</i>"]
     Repo["<b>Repositories</b>: all SQL<br/><i>repositories/</i>"]
     MW --> R --> S
     S --> D
     S --> Repo
   end
 
-  DB[("<b>Database</b><br/>Supabase PostgreSQL<br/>users · categories · transactions · budgets<br/><i>db/schema.sql</i>")]
+  DB[("<b>Database</b><br/>Supabase PostgreSQL<br/>users · categories · transactions · budgets · bank_connections<br/><i>db/schema.sql</i>")]
+  Plaid["<b>Plaid API</b> (sandbox, optional)<br/><i>plaid/client.js</i>"]
 
   UI -- "HTTP + JSON" --> MW
   Repo -- "SQL" --> DB
+  S -- "bank import" --> Plaid

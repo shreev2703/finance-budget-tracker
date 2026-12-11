@@ -1,6 +1,6 @@
 # Design patterns in LedgerLogic (TE4)
 
-_Last updated: 2026-11-13_
+_Last updated: 2026-12-10_
 
 Each pattern below is one we actually use, with the file where it appears. Backend paths are relative to `packages/backend/src/`.
 
@@ -60,10 +60,10 @@ app.use(errorHandler);           // HttpError → 4xx JSON, anything else → 50
 
 ## 6. Observer (React state)
 
-**Where:** frontend, per the component plan in #26: `DashboardPage` owns the transactions and the budget summary in state, and `BudgetSummary` and `TransactionList` receive them as props.
+**Where:** frontend. The plan in #26 named this `DashboardPage`; in the code it is `pages/Dashboard.jsx`, which owns the budget summary, categories, and spending totals in state and passes them as props to the budget cards and `SpendingChart`.
 
-**How:** React re-renders every component that reads a piece of state when that state changes. After `AddTransactionForm` saves, `DashboardPage` re-fetches and updates its state, and the list and the budget bars "observe" the change and redraw themselves.
+**How:** React re-renders every component that reads a piece of state when that state changes. After `TransactionForm` saves, it calls `onSaved`, `Dashboard` re-fetches and updates its state, and the budget cards and the chart "observe" the change and redraw themselves.
 
 **Why:** no component has to manually tell the others to refresh, so adding a transaction automatically updates the totals, the bars and the list.
 
-> File and line references for the frontend will be added once the demo UI (#21) is merged.
+> Frontend code: `packages/frontend/src/pages/Dashboard.jsx` (state and refresh), `components/TransactionForm.jsx` (`onSaved`), `components/SpendingChart.jsx`.
